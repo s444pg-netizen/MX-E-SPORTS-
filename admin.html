@@ -15,17 +15,18 @@
 
     <!-- Lock Screen -->
     <div id="lockScreen" class="fixed inset-0 bg-black flex items-center justify-center p-4 z-50">
-        <div class="bg-gray-900 border border-gray-800 p-6 rounded-2xl w-full max-w-xs text-center space-y-4 shadow-2xl">
+        <div class="bg-gray-900 border border-gray-800 p-6 rounded-3xl w-full max-w-xs text-center space-y-4 shadow-2xl">
             <h2 class="text-xl font-bold text-yellow-500">🔒 Admin Access</h2>
             <p class="text-xs text-gray-400">एडमिन पिन दर्ज करें (Default: 1234)</p>
-            <input id="adminPin" type="password" placeholder="Enter PIN" class="w-full p-2.5 rounded bg-gray-800 border border-gray-700 text-center tracking-widest text-lg focus:outline-none focus:border-yellow-500 text-white">
-            <button onclick="checkPin()" class="w-full bg-yellow-500 hover:bg-yellow-600 text-black font-black py-2.5 rounded text-sm transition">लॉगिन करें</button>
+            <input id="adminPin" type="password" placeholder="Enter PIN" class="w-full p-2.5 rounded-xl bg-gray-800 border border-gray-700 text-center tracking-widest text-lg focus:outline-none focus:border-yellow-500 text-white">
+            <button onclick="checkPin()" class="w-full bg-yellow-500 hover:bg-yellow-600 text-black font-black py-2.5 rounded-xl text-sm transition">लॉगिन करें</button>
         </div>
     </div>
 
     <!-- Main Dashboard -->
     <div id="mainDashboard" class="max-w-4xl mx-auto hidden space-y-4">
         
+        <!-- Header -->
         <header class="flex justify-between items-center bg-gray-900 p-3.5 rounded-2xl border border-gray-800 shadow-xl">
             <div>
                 <h1 class="text-xl font-black text-yellow-500 tracking-wider">🔥 MX E-SPORTS ADMIN</h1>
@@ -34,47 +35,26 @@
             <button onclick="location.reload()" class="bg-red-950/60 text-red-400 border border-red-800/60 px-3 py-1.5 rounded-xl text-xs font-bold hover:bg-red-900 transition">लॉगआउट</button>
         </header>
 
-        <!-- 4 MAIN TABS -->
+        <!-- 4 MAIN REQUESTED MENUS -->
         <nav class="flex bg-gray-900 p-1.5 rounded-2xl border border-gray-800 text-xs font-bold gap-1 shadow-lg overflow-x-auto">
             <button onclick="switchAdminTab('matches')" id="btnTabMatches" class="flex-1 py-2 px-2 rounded-xl bg-yellow-500 text-black shadow-md transition whitespace-nowrap font-bold">
-                🎮 1. टूर्नामेंट्स
+                🎮 1. क्रिएट टूर्नामेंट
             </button>
-            <button onclick="switchAdminTab('users')" id="btnTabUsers" class="flex-1 py-2 px-2 rounded-xl text-gray-400 hover:text-white transition whitespace-nowrap font-bold">
-                👥 2. खिलाड़ी & पूरा हिसाब
+            <button onclick="switchAdminTab('walletCenter')" id="btnTabWallet" class="flex-1 py-2 px-2 rounded-xl text-gray-400 hover:text-white transition whitespace-nowrap font-bold">
+                💰 2. वॉलेट (डिपॉजिट, विड्रॉल & रिडीम)
             </button>
-            <button onclick="switchAdminTab('deposits')" id="btnTabDeposits" class="flex-1 py-2 px-2 rounded-xl text-gray-400 hover:text-white transition whitespace-nowrap font-bold">
-                ➕ 3. डिपॉजिट
+            <button onclick="switchAdminTab('playerHistory')" id="btnTabHistory" class="flex-1 py-2 px-2 rounded-xl text-gray-400 hover:text-white transition whitespace-nowrap font-bold">
+                👥 3. प्लेयर हिस्ट्री & हिसाब
             </button>
-            <button onclick="switchAdminTab('withdrawals')" id="btnTabWithdrawals" class="flex-1 py-2 px-2 rounded-xl text-gray-400 hover:text-white transition whitespace-nowrap font-bold">
-                💸 4. विड्रॉल
+            <button onclick="switchAdminTab('linksBroadcast')" id="btnTabLinks" class="flex-1 py-2 px-2 rounded-xl text-gray-400 hover:text-white transition whitespace-nowrap font-bold">
+                🔗 4. लिंक व ब्रॉडकास्ट
             </button>
         </nav>
 
         <!-- ========================================== -->
-        <!-- MENU 1: CREATE TOURNAMENT                  -->
+        <!-- MENU 1: CREATE TOURNAMENT & MATCHES LIST   -->
         <!-- ========================================== -->
         <section id="secMatches" class="space-y-4">
-            <!-- Notice & Video Link -->
-            <div class="bg-gray-900 p-4 rounded-2xl border border-yellow-500/30 shadow-xl space-y-3">
-                <h2 class="text-sm font-bold text-yellow-400">📢 ऐप नोटिस और वीडियो लिंक ब्रॉडकास्ट</h2>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div class="space-y-1.5">
-                        <p class="text-[11px] text-gray-400">ऐप पर दौड़ने वाला नोटिस:</p>
-                        <div class="flex gap-1.5">
-                            <input id="noticeInput" type="text" placeholder="उदा: आज शाम 8 बजे फ्री टूर्नामेंट..." class="p-2 text-xs bg-gray-800 rounded-lg border border-gray-700 flex-1 text-white">
-                            <button onclick="updateNotice()" class="bg-yellow-500 text-black px-3 py-1.5 rounded-lg font-bold text-xs">अपडेट</button>
-                        </div>
-                    </div>
-                    <div class="space-y-1.5">
-                        <p class="text-[11px] text-gray-400">यूट्यूब वीडियो लिंक:</p>
-                        <div class="flex gap-1.5">
-                            <input id="videoLinkInput" type="text" placeholder="https://youtube.com/..." class="p-2 text-xs bg-gray-800 rounded-lg border border-gray-700 flex-1 text-white">
-                            <button onclick="updateVideoLink()" class="bg-red-600 text-white px-3 py-1.5 rounded-lg font-bold text-xs">सेव</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
             <!-- Create Match Form -->
             <div class="bg-gray-900 p-4 sm:p-5 rounded-2xl border border-gray-800 shadow-xl space-y-3">
                 <h2 class="text-sm font-bold text-orange-400">➕ नया टूर्नामेंट बनाएँ</h2>
@@ -114,10 +94,53 @@
             </div>
         </section>
 
+        <!-- ======================================================== -->
+        <!-- MENU 2: WALLET CENTER (DEPOSIT + WITHDRAW + REDEEM CODE) -->
+        <!-- ======================================================== -->
+        <section id="secWalletCenter" class="space-y-4 hidden">
+            <!-- Sub Navigation for Wallet Center -->
+            <div class="flex bg-gray-900 p-1.5 rounded-2xl border border-gray-800 text-xs font-bold gap-1 shadow">
+                <button onclick="switchWalletSubTab('dep')" id="wTabDep" class="flex-1 py-1.5 rounded-xl bg-green-600 text-white font-bold">➕ डिपॉजिट्स</button>
+                <button onclick="switchWalletSubTab('wth')" id="wTabWth" class="flex-1 py-1.5 rounded-xl text-gray-400">💸 विड्रॉल्स</button>
+                <button onclick="switchWalletSubTab('rdm')" id="wTabRdm" class="flex-1 py-1.5 rounded-xl text-gray-400">🎁 रिडीम कोड्स</button>
+            </div>
+
+            <!-- 1. DEPOSITS SECTION -->
+            <div id="subSecDep" class="bg-gray-900 p-4 rounded-2xl border border-gray-800 shadow-xl space-y-3">
+                <div class="flex justify-between items-center border-b border-gray-800 pb-2">
+                    <h2 class="text-sm font-bold text-green-400">➕ ऐड मनी रिक्वेस्ट्स (Deposits)</h2>
+                    <span class="text-[10px] text-gray-400">Approve दबाते ही बैलेंस खिलाड़ी के खाते में जुड़ जाएगा</span>
+                </div>
+                <div id="depositRequests" class="space-y-2 text-xs min-h-[120px]"></div>
+            </div>
+
+            <!-- 2. WITHDRAWALS SECTION -->
+            <div id="subSecWth" class="bg-gray-900 p-4 rounded-2xl border border-gray-800 shadow-xl space-y-3 hidden">
+                <div class="flex justify-between items-center border-b border-gray-800 pb-2">
+                    <h2 class="text-sm font-bold text-yellow-400">💸 विड्रॉल रिक्वेस्ट्स (पैसे भेजना है)</h2>
+                    <span class="text-[10px] text-gray-400">खिलाड़ी की UPI ID पर पैसे भेजकर 'Paid' दबाएँ</span>
+                </div>
+                <div id="withdrawRequests" class="space-y-2 text-xs min-h-[120px]"></div>
+            </div>
+
+            <!-- 3. REDEEM CODE REQUESTS SECTION (NEW!) -->
+            <div id="subSecRdm" class="bg-gray-900 p-4 rounded-2xl border border-purple-500/30 shadow-xl space-y-3 hidden">
+                <div class="flex justify-between items-center border-b border-gray-800 pb-2">
+                    <div>
+                        <h2 class="text-sm font-bold text-purple-400">🎁 Google Play रिडीम कोड रिक्वेस्ट्स</h2>
+                        <p class="text-[10px] text-gray-400">यहाँ असली रिडीम कोड दर्ज करके खिलाड़ी को भेजें</p>
+                    </div>
+                </div>
+                <div id="redeemRequestsList" class="space-y-3 text-xs min-h-[120px]">
+                    <p class="text-gray-500 text-center py-6 text-xs">कोई रिडीम कोड रिक्वेस्ट नहीं है।</p>
+                </div>
+            </div>
+        </section>
+
         <!-- ========================================== -->
-        <!-- MENU 2: USERS & FULL DETAILS LEDGER        -->
+        <!-- MENU 3: PLAYER HISTORY & FULL DETAILS      -->
         <!-- ========================================== -->
-        <section id="secUsers" class="space-y-4 hidden">
+        <section id="secPlayerHistory" class="space-y-4 hidden">
             <!-- Stats & Quick Coin Tool -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div class="bg-gray-900 p-4 rounded-2xl border border-gray-800 shadow flex justify-between items-center">
@@ -140,8 +163,8 @@
             <!-- User Search & Full Cards List -->
             <div class="bg-gray-900 p-4 sm:p-5 rounded-2xl border border-gray-800 shadow-xl space-y-3">
                 <div class="flex justify-between items-center">
-                    <h2 class="text-sm font-bold text-yellow-400">📋 सभी खिलाड़ियों की पूरी जानकारी (Full Details)</h2>
-                    <span class="text-[10px] text-gray-400">लाइव सिंक</span>
+                    <h2 class="text-sm font-bold text-yellow-400">📋 खिलाड़ी इतिहास & पूरा हिसाब-किताब</h2>
+                    <span class="text-[10px] text-gray-400">लाइव लेजर</span>
                 </div>
                 
                 <div class="relative">
@@ -149,28 +172,57 @@
                     <span class="absolute left-2.5 top-2.5 text-gray-400 text-xs">🔍</span>
                 </div>
 
-                <!-- ALL USERS CONTAINER WITH COMPLETE DETAILS DIRECTLY ON CARDS -->
                 <div id="usersListContainer" class="space-y-3 pt-2">
                     <p class="text-gray-500 text-xs text-center py-6">खिलाड़ी लोड हो रहे हैं...</p>
                 </div>
             </div>
         </section>
 
-        <!-- MENU 3: DEPOSITS -->
-        <section id="secDeposits" class="space-y-4 hidden">
-            <div class="bg-gray-900 p-4 sm:p-5 rounded-2xl border border-gray-800 shadow-xl space-y-3">
-                <h2 class="text-sm font-bold text-green-400">➕ ऐड मनी रिक्वेस्ट्स (Deposits)</h2>
-                <div id="depositRequests" class="space-y-2 text-xs min-h-[150px]"></div>
+        <!-- ========================================== -->
+        <!-- MENU 4: LINKS & BROADCAST CENTER           -->
+        <!-- ========================================== -->
+        <section id="secLinksBroadcast" class="space-y-4 hidden">
+            <div class="bg-gray-900 p-5 rounded-2xl border border-gray-800 shadow-xl space-y-4">
+                <h2 class="text-sm font-bold text-yellow-400">🔗 लिंक व ब्रॉडकास्ट सेटिंग्स (ऐप में तुरंत बदलेगा)</h2>
+                
+                <!-- 1. Live Notice -->
+                <div class="bg-gray-950 p-3.5 rounded-xl border border-gray-800 space-y-2">
+                    <p class="text-xs font-bold text-orange-400">📢 1. ऐप में दौड़ने वाला लाइव नोटिस:</p>
+                    <div class="flex gap-2">
+                        <input id="noticeInput" type="text" placeholder="उदा: आज शाम 8 बजे ₹0 एंट्री फ्री मैच है..." class="flex-1 p-2 bg-gray-900 rounded-lg border border-gray-700 text-xs text-white">
+                        <button onclick="updateNotice()" class="bg-yellow-500 text-black px-3 py-1.5 rounded-lg font-bold text-xs">अपडेट</button>
+                    </div>
+                </div>
+
+                <!-- 2. Video Stream Link -->
+                <div class="bg-gray-950 p-3.5 rounded-xl border border-gray-800 space-y-2">
+                    <p class="text-xs font-bold text-red-400">🎥 2. यूट्यूब / लाइव वीडियो स्ट्रीम लिंक:</p>
+                    <div class="flex gap-2">
+                        <input id="videoLinkInput" type="text" placeholder="https://youtube.com/..." class="flex-1 p-2 bg-gray-900 rounded-lg border border-gray-700 text-xs text-white">
+                        <button onclick="updateVideoLink()" class="bg-red-600 text-white px-3 py-1.5 rounded-lg font-bold text-xs">सेव</button>
+                    </div>
+                </div>
+
+                <!-- 3. WhatsApp Channel Link -->
+                <div class="bg-gray-950 p-3.5 rounded-xl border border-gray-800 space-y-2">
+                    <p class="text-xs font-bold text-green-400">💬 3. ऑफिशियल WhatsApp चैनल / ग्रुप लिंक:</p>
+                    <div class="flex gap-2">
+                        <input id="waLinkInput" type="text" placeholder="https://whatsapp.com/channel/..." class="flex-1 p-2 bg-gray-900 rounded-lg border border-gray-700 text-xs text-white">
+                        <button onclick="updateWaLink()" class="bg-green-600 text-white px-3 py-1.5 rounded-lg font-bold text-xs">सेव</button>
+                    </div>
+                </div>
+
+                <!-- 4. Direct APK Download Link -->
+                <div class="bg-gray-950 p-3.5 rounded-xl border border-gray-800 space-y-2">
+                    <p class="text-xs font-bold text-blue-400">📥 4. डायरेक्ट APK डाउनलोड लिंक (बटन के लिए):</p>
+                    <div class="flex gap-2">
+                        <input id="apkLinkInput" type="text" placeholder="https://github.com/.../app.apk" class="flex-1 p-2 bg-gray-900 rounded-lg border border-gray-700 text-xs text-white">
+                        <button onclick="updateApkLink()" class="bg-blue-600 text-white px-3 py-1.5 rounded-lg font-bold text-xs">सेव</button>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <!-- MENU 4: WITHDRAWALS -->
-        <section id="secWithdrawals" class="space-y-4 hidden">
-            <div class="bg-gray-900 p-4 sm:p-5 rounded-2xl border border-gray-800 shadow-xl space-y-3">
-                <h2 class="text-sm font-bold text-yellow-400">💸 विड्रॉल रिक्वेस्ट्स (पैसे भेजना है)</h2>
-                <div id="withdrawRequests" class="space-y-2 text-xs min-h-[150px]"></div>
-            </div>
-        </section>
     </div>
 
     <!-- MODAL: ADD MATCH RESULT -->
@@ -196,11 +248,12 @@
         </div>
     </div>
 
+    <!-- JAVASCRIPT LOGIC -->
     <script>
         const firebaseConfig = {
-            apiKey: "1:490438093989:web:45311a4b2cbe6f6f4b714c",
-            databaseURL: "https://mx-e-sports-82b3d-default-rtdb.firebaseio.com",
-            projectId: "mx-e-sports-82b3d"
+            apiKey: "YOUR_API_KEY",
+            databaseURL: "YOUR_DATABASE_URL",
+            projectId: "YOUR_PROJECT_ID"
         };
         firebase.initializeApp(firebaseConfig);
         const db = firebase.database();
@@ -208,26 +261,28 @@
         let allUsersData = [];
         let allDepositsData = {};
         let allWithdrawalsData = {};
+        let allRedeemData = {};
         let allParticipantsData = {};
         let allResultsData = {};
         let activeResultMatchId = null;
 
         function checkPin() {
             const pin = document.getElementById('adminPin').value;
-            if(pin === "798558") {
+            if(pin === "1234") {
                 document.getElementById('lockScreen').classList.add('hidden');
                 document.getElementById('mainDashboard').classList.remove('hidden');
-                loadNoticeAndVideo();
+                loadAllBroadcastLinks();
                 togglePerKillInput();
-                initLedgerListeners();
+                initRealtimeListeners();
             } else {
                 alert("गलत पिन!");
             }
         }
 
-        function initLedgerListeners() {
-            db.ref('deposits').on('value', s => allDepositsData = s.val() || {});
-            db.ref('withdrawals').on('value', s => allWithdrawalsData = s.val() || {});
+        function initRealtimeListeners() {
+            db.ref('deposits').on('value', s => { allDepositsData = s.val() || {}; renderDeposits(); });
+            db.ref('withdrawals').on('value', s => { allWithdrawalsData = s.val() || {}; renderWithdrawals(); });
+            db.ref('redeem_requests').on('value', s => { allRedeemData = s.val() || {}; renderRedeemRequests(); });
             db.ref('participants').on('value', s => allParticipantsData = s.val() || {});
             db.ref('match_results').on('value', s => allResultsData = s.val() || {});
         }
@@ -240,42 +295,50 @@
             else box.classList.add('hidden');
         }
 
-        function loadNoticeAndVideo() {
-            db.ref('notice').once('value', s => { if(s.val()) document.getElementById('noticeInput').value = s.val(); });
-            db.ref('videoLink').once('value', s => { if(s.val()) document.getElementById('videoLinkInput').value = s.val(); });
-        }
-
-        function updateNotice() {
-            const text = document.getElementById('noticeInput').value.trim();
-            db.ref('notice').set(text).then(() => alert('✅ ऐप का नोटिस लाइव अपडेट हो गया!'));
-        }
-
-        function updateVideoLink() {
-            const link = document.getElementById('videoLinkInput').value.trim();
-            db.ref('videoLink').set(link).then(() => alert('✅ वीडियो लिंक सेव हो गया!'));
-        }
-
+        // TAB SWITCHER FOR 4 MAIN MENUS
         function switchAdminTab(tab) {
-            ['secMatches', 'secUsers', 'secDeposits', 'secWithdrawals'].forEach(id => document.getElementById(id).classList.add('hidden'));
-            ['btnTabMatches', 'btnTabUsers', 'btnTabDeposits', 'btnTabWithdrawals'].forEach(id => {
+            ['secMatches', 'secWalletCenter', 'secPlayerHistory', 'secLinksBroadcast'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            ['btnTabMatches', 'btnTabWallet', 'btnTabHistory', 'btnTabLinks'].forEach(id => {
                 document.getElementById(id).className = "flex-1 py-2 px-2 rounded-xl text-gray-400 hover:text-white transition whitespace-nowrap font-bold";
             });
 
             if(tab === 'matches') {
                 document.getElementById('secMatches').classList.remove('hidden');
                 document.getElementById('btnTabMatches').className = "flex-1 py-2 px-2 rounded-xl bg-yellow-500 text-black shadow-md transition whitespace-nowrap font-bold";
-            } else if(tab === 'users') {
-                document.getElementById('secUsers').classList.remove('hidden');
-                document.getElementById('btnTabUsers').className = "flex-1 py-2 px-2 rounded-xl bg-yellow-500 text-black shadow-md transition whitespace-nowrap font-bold";
-            } else if(tab === 'deposits') {
-                document.getElementById('secDeposits').classList.remove('hidden');
-                document.getElementById('btnTabDeposits').className = "flex-1 py-2 px-2 rounded-xl bg-yellow-500 text-black shadow-md transition whitespace-nowrap font-bold";
-            } else if(tab === 'withdrawals') {
-                document.getElementById('secWithdrawals').classList.remove('hidden');
-                document.getElementById('btnTabWithdrawals').className = "flex-1 py-2 px-2 rounded-xl bg-yellow-500 text-black shadow-md transition whitespace-nowrap font-bold";
+            } else if(tab === 'walletCenter') {
+                document.getElementById('secWalletCenter').classList.remove('hidden');
+                document.getElementById('btnTabWallet').className = "flex-1 py-2 px-2 rounded-xl bg-yellow-500 text-black shadow-md transition whitespace-nowrap font-bold";
+            } else if(tab === 'playerHistory') {
+                document.getElementById('secPlayerHistory').classList.remove('hidden');
+                document.getElementById('btnTabHistory').className = "flex-1 py-2 px-2 rounded-xl bg-yellow-500 text-black shadow-md transition whitespace-nowrap font-bold";
+            } else if(tab === 'linksBroadcast') {
+                document.getElementById('secLinksBroadcast').classList.remove('hidden');
+                document.getElementById('btnTabLinks').className = "flex-1 py-2 px-2 rounded-xl bg-yellow-500 text-black shadow-md transition whitespace-nowrap font-bold";
             }
         }
 
+        // SUB-TABS FOR MENU 2 (WALLET CENTER)
+        function switchWalletSubTab(sub) {
+            ['subSecDep', 'subSecWth', 'subSecRdm'].forEach(id => document.getElementById(id).classList.add('hidden'));
+            ['wTabDep', 'wTabWth', 'wTabRdm'].forEach(id => document.getElementById(id).className = "flex-1 py-1.5 rounded-xl text-gray-400 font-bold");
+
+            if(sub === 'dep') {
+                document.getElementById('subSecDep').classList.remove('hidden');
+                document.getElementById('wTabDep').className = "flex-1 py-1.5 rounded-xl bg-green-600 text-white font-bold";
+            } else if(sub === 'wth') {
+                document.getElementById('subSecWth').classList.remove('hidden');
+                document.getElementById('wTabWth').className = "flex-1 py-1.5 rounded-xl bg-yellow-500 text-black font-bold";
+            } else if(sub === 'rdm') {
+                document.getElementById('subSecRdm').classList.remove('hidden');
+                document.getElementById('wTabRdm').className = "flex-1 py-1.5 rounded-xl bg-purple-600 text-white font-bold";
+            }
+        }
+
+        // ==========================================
+        // 1. MATCH MANAGEMENT
+        // ==========================================
         function createMatch() {
             const mode = document.getElementById('gameMode').value;
             const title = document.getElementById('title').value.trim();
@@ -448,7 +511,137 @@
         }
 
         // ==========================================
-        // 2. USERS: FULL DETAILS DIRECTLY ON CARDS
+        // 2. WALLET CENTER (DEPOSIT, WITHDRAW, REDEEM)
+        // ==========================================
+        function renderDeposits() {
+            const box = document.getElementById('depositRequests');
+            if(!box) return;
+            box.innerHTML = '';
+            let count = 0;
+
+            for(let id in allDepositsData) {
+                const req = allDepositsData[id];
+                if(req.status === 'pending') {
+                    count++;
+                    box.innerHTML += `
+                        <div class="bg-gray-800 p-2.5 rounded-lg flex justify-between items-center border border-gray-700">
+                            <div>
+                                <p class="font-bold text-green-400">₹${req.amount} | UTR: ${req.utr}</p>
+                                <p class="text-[11px] text-gray-300">${req.userName} (UID: ${req.uid})</p>
+                            </div>
+                            <button onclick="approveDeposit('${id}', '${req.uid}', ${req.amount})" class="bg-green-600 hover:bg-green-700 px-3 py-1.5 rounded-lg text-xs font-bold text-white transition">Approve (+बैलेंस)</button>
+                        </div>
+                    `;
+                }
+            }
+            if(count === 0) box.innerHTML = '<p class="text-gray-500 text-xs text-center py-6">कोई पेंडिंग डिपॉजिट रिक्वेस्ट नहीं है।</p>';
+        }
+
+        function approveDeposit(id, uid, amount) {
+            db.ref('users/' + uid).once('value', snap => {
+                const cur = Number(snap.val()?.balance || 0);
+                db.ref('users/' + uid).update({ balance: cur + Number(amount) });
+                db.ref('deposits/' + id).update({ status: 'approved' }).then(() => alert(`✅ ₹${amount} जुड़ गए!`));
+            });
+        }
+
+        function renderWithdrawals() {
+            const box = document.getElementById('withdrawRequests');
+            if(!box) return;
+            box.innerHTML = '';
+            let count = 0;
+
+            for(let id in allWithdrawalsData) {
+                const req = allWithdrawalsData[id];
+                if(req.status === 'pending') {
+                    count++;
+                    box.innerHTML += `
+                        <div class="bg-gray-800 p-2.5 rounded-lg flex justify-between items-center border border-gray-700">
+                            <div>
+                                <p class="font-bold text-yellow-400">₹${req.amount} भेजना है</p>
+                                <p class="text-[11px] text-white font-mono bg-gray-900 px-1.5 py-0.5 rounded select-all font-bold">UPI: ${req.upi}</p>
+                                <p class="text-[10px] text-gray-400">${req.userName} (UID: ${req.uid})</p>
+                            </div>
+                            <button onclick="approveWithdraw('${id}', '${req.upi}', ${req.amount})" class="bg-yellow-500 hover:bg-yellow-600 text-black px-3 py-1.5 rounded-lg text-xs font-black transition">Paid (भेज दिया)</button>
+                        </div>
+                    `;
+                }
+            }
+            if(count === 0) box.innerHTML = '<p class="text-gray-500 text-xs text-center py-6">कोई पेंडिंग विड्रॉल रिक्वेस्ट नहीं है।</p>';
+        }
+
+        function approveWithdraw(id, upi, amount) {
+            if(confirm(`क्या आपने UPI (${upi}) पर ₹${amount} भेज दिए हैं?`)) {
+                db.ref('withdrawals/' + id).update({ status: 'paid' }).then(() => alert('✅ Paid मार्क हो गया!'));
+            }
+        }
+
+        // REDEEM CODE MANAGEMENT (ENTER & SEND CODE OR REFUND)
+        function renderRedeemRequests() {
+            const box = document.getElementById('redeemRequestsList');
+            if(!box) return;
+            box.innerHTML = '';
+            let count = 0;
+
+            for(let id in allRedeemData) {
+                const req = allRedeemData[id];
+                if(req.status === 'pending') {
+                    count++;
+                    box.innerHTML += `
+                        <div class="bg-gray-800 p-3 rounded-2xl border border-purple-500/40 space-y-2">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <p class="font-black text-white text-sm">${req.userName} <span class="text-yellow-400 font-mono text-xs">(${req.uid})</span></p>
+                                    <p class="text-xs text-purple-400 font-bold">Google Play रिडीम कोड चाहिए: ₹${req.amount}</p>
+                                </div>
+                                <span class="bg-yellow-500/20 text-yellow-400 border border-yellow-500/40 text-[9px] px-2 py-0.5 rounded-full font-bold">Pending</span>
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row gap-2">
+                                <input id="rcode_${id}" type="text" placeholder="यहाँ असली रिडीम कोड डालें (उदा: 5X8A-9B2C-7D4E)" class="flex-1 p-2 rounded-xl bg-gray-950 border border-gray-700 text-xs text-yellow-400 font-mono focus:outline-none focus:border-purple-500">
+                                <div class="flex gap-1.5">
+                                    <button onclick="sendRedeemCode('${id}', '${req.uid}', ${req.amount})" class="bg-purple-600 hover:bg-purple-700 text-white px-3 py-1.5 rounded-xl font-black text-xs shadow transition">
+                                        कोड भेजें ➔
+                                    </button>
+                                    <button onclick="refundRedeemCode('${id}', '${req.uid}', ${req.amount})" class="bg-red-950 text-red-400 border border-red-800 px-2 py-1.5 rounded-xl text-xs font-bold hover:bg-red-900 transition">
+                                        रिफंड
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+            if(count === 0) box.innerHTML = '<p class="text-gray-500 text-center py-6 text-xs">कोई पेंडिंग रिडीम कोड रिक्वेस्ट नहीं है।</p>';
+        }
+
+        function sendRedeemCode(id, uid, amount) {
+            const code = document.getElementById('rcode_' + id).value.trim();
+            if(!code) return alert('कृपया असली रिडीम कोड दर्ज करें!');
+
+            db.ref('redeem_requests/' + id).update({
+                code: code,
+                status: 'completed',
+                deliveredAt: Date.now()
+            }).then(() => {
+                alert(`✅ खिलाड़ी (UID: ${uid}) को ₹${amount} का रिडीम कोड सफलतापूर्वक भेज दिया गया!`);
+            });
+        }
+
+        function refundRedeemCode(id, uid, amount) {
+            if(confirm(`क्या आप इस रिक्वेस्ट को रिजेक्ट करके खिलाड़ी को ₹${amount} वापस (Refund) करना चाहते हैं?`)) {
+                db.ref('users/' + uid).once('value', s => {
+                    const cur = Number(s.val()?.balance || 0);
+                    db.ref('users/' + uid).update({ balance: cur + Number(amount) });
+                    db.ref('redeem_requests/' + id).update({ status: 'rejected' }).then(() => {
+                        alert(`✅ खिलाड़ी के खाते में ₹${amount} वापस रिफंड कर दिए गए!`);
+                    });
+                });
+            }
+        }
+
+        // ==========================================
+        // 3. PLAYER HISTORY & FULL DETAILS
         // ==========================================
         db.ref('users').on('value', snap => {
             allUsersData = [];
@@ -466,7 +659,6 @@
                 const uid = u.uid;
                 const isBlocked = (u.isBlocked === true);
 
-                // Calculate User Financials
                 let totalDeposited = 0;
                 for(let k in allDepositsData) {
                     if(allDepositsData[k].uid === uid && allDepositsData[k].status === 'approved') {
@@ -481,6 +673,13 @@
                     }
                 }
 
+                let totalRedeemed = 0;
+                for(let k in allRedeemData) {
+                    if(allRedeemData[k].uid === uid && allRedeemData[k].status === 'completed') {
+                        totalRedeemed += Number(allRedeemData[k].amount || 0);
+                    }
+                }
+
                 let totalMatches = 0;
                 for(let mId in allParticipantsData) {
                     const pList = allParticipantsData[mId];
@@ -489,10 +688,8 @@
                     }
                 }
 
-                // COMPLETE DETAILS RENDERED DIRECTLY ON SCREEN
                 container.innerHTML += `
                     <div class="bg-gray-900 border border-gray-800 rounded-2xl p-4 shadow-xl space-y-3">
-                        <!-- Top Info -->
                         <div class="flex justify-between items-start border-b border-gray-800 pb-2">
                             <div>
                                 <div class="flex items-center gap-2">
@@ -509,7 +706,6 @@
                             </div>
                         </div>
 
-                        <!-- Credentials & Contact -->
                         <div class="grid grid-cols-2 gap-2 text-[11px] bg-gray-950 p-2.5 rounded-xl border border-gray-800">
                             <div>
                                 <span class="text-gray-400">📱 फोन नंबर:</span>
@@ -521,23 +717,26 @@
                             </div>
                         </div>
 
-                        <!-- Full Financial & Match Ledger (सामने ही दिखेगा) -->
-                        <div class="grid grid-cols-3 gap-1.5 text-center text-[10px] bg-gray-950 p-2 rounded-xl border border-gray-800">
+                        <!-- Full Financial & Match Ledger (With Redeem Code stats) -->
+                        <div class="grid grid-cols-4 gap-1 text-center text-[10px] bg-gray-950 p-2 rounded-xl border border-gray-800">
                             <div>
-                                <p class="text-gray-400">कुल ऐड किए (Deposits)</p>
+                                <p class="text-gray-400">डिपॉजिट्स</p>
                                 <p class="font-black text-blue-400 font-mono text-xs">₹${totalDeposited}</p>
                             </div>
                             <div>
-                                <p class="text-gray-400">कुल निकाले (Withdraws)</p>
+                                <p class="text-gray-400">विड्रॉल्स</p>
                                 <p class="font-black text-yellow-400 font-mono text-xs">₹${totalWithdrawn}</p>
                             </div>
                             <div>
-                                <p class="text-gray-400">कुल मैच खेले</p>
-                                <p class="font-black text-orange-400 text-xs">${totalMatches} Match</p>
+                                <p class="text-gray-400">रिडीम कोड</p>
+                                <p class="font-black text-purple-400 font-mono text-xs">₹${totalRedeemed}</p>
+                            </div>
+                            <div>
+                                <p class="text-gray-400">मैच खेले</p>
+                                <p class="font-black text-orange-400 text-xs">${totalMatches}</p>
                             </div>
                         </div>
 
-                        <!-- Action Buttons -->
                         <div class="flex gap-2 pt-1">
                             <button onclick="quickReward('${u.uid}')" class="flex-1 bg-yellow-500/20 hover:bg-yellow-500/30 text-yellow-400 border border-yellow-500/40 py-1.5 rounded-lg text-xs font-bold transition">
                                 🎁 +कॉइन भेजें
@@ -586,73 +785,43 @@
         }
 
         function quickReward(uid) {
-            switchAdminTab('users');
+            switchAdminTab('playerHistory');
             document.getElementById('rewardUid').value = uid;
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // DEPOSITS & WITHDRAWALS
-        db.ref('deposits').on('value', snap => {
-            const box = document.getElementById('depositRequests');
-            box.innerHTML = '';
-            const data = snap.val();
-            if(!data) return box.innerHTML = '<p class="text-gray-500 text-xs text-center py-6">कोई पेंडिंग रिक्वेस्ट नहीं है।</p>';
-
-            for(let id in data) {
-                const req = data[id];
-                if(req.status === 'pending') {
-                    box.innerHTML += `
-                        <div class="bg-gray-800 p-2.5 rounded-lg flex justify-between items-center border border-gray-700">
-                            <div>
-                                <p class="font-bold text-green-400">₹${req.amount} | UTR: ${req.utr}</p>
-                                <p class="text-[11px] text-gray-300">${req.userName} (UID: ${req.uid})</p>
-                            </div>
-                            <button onclick="approveDeposit('${id}', '${req.uid}', ${req.amount})" class="bg-green-600 hover:bg-green-700 px-3 py-1.5 rounded-lg text-xs font-bold text-white transition">Approve (+बैलेंस)</button>
-                        </div>
-                    `;
-                }
-            }
-        });
-
-        function approveDeposit(id, uid, amount) {
-            db.ref('users/' + uid).once('value', snap => {
-                const cur = Number(snap.val()?.balance || 0);
-                db.ref('users/' + uid).update({ balance: cur + Number(amount) });
-                db.ref('deposits/' + id).update({ status: 'approved' }).then(() => alert(`✅ ₹${amount} जुड़ गए!`));
-            });
+        // ==========================================
+        // 4. LINKS & BROADCAST MANAGEMENT
+        // ==========================================
+        function loadAllBroadcastLinks() {
+            db.ref('notice').once('value', s => { if(s.val()) document.getElementById('noticeInput').value = s.val(); });
+            db.ref('videoLink').once('value', s => { if(s.val()) document.getElementById('videoLinkInput').value = s.val(); });
+            db.ref('whatsappLink').once('value', s => { if(s.val()) document.getElementById('waLinkInput').value = s.val(); });
+            db.ref('apkLink').once('value', s => { if(s.val()) document.getElementById('apkLinkInput').value = s.val(); });
         }
 
-        db.ref('withdrawals').on('value', snap => {
-            const box = document.getElementById('withdrawRequests');
-            box.innerHTML = '';
-            const data = snap.val();
-            if(!data) return box.innerHTML = '<p class="text-gray-500 text-xs text-center py-6">कोई विड्रॉल रिक्वेस्ट नहीं है।</p>';
+        function updateNotice() {
+            const text = document.getElementById('noticeInput').value.trim();
+            db.ref('notice').set(text).then(() => alert('✅ ऐप का नोटिस लाइव अपडेट हो गया!'));
+        }
 
-            for(let id in data) {
-                const req = data[id];
-                if(req.status === 'pending') {
-                    box.innerHTML += `
-                        <div class="bg-gray-800 p-2.5 rounded-lg flex justify-between items-center border border-gray-700">
-                            <div>
-                                <p class="font-bold text-yellow-400">₹${req.amount} भेजना है</p>
-                                <p class="text-[11px] text-white font-mono bg-gray-900 px-1.5 py-0.5 rounded select-all font-bold">UPI: ${req.upi}</p>
-                                <p class="text-[10px] text-gray-400">${req.userName} (UID: ${req.uid})</p>
-                            </div>
-                            <button onclick="approveWithdraw('${id}', '${req.upi}', ${req.amount})" class="bg-yellow-500 hover:bg-yellow-600 text-black px-3 py-1.5 rounded-lg text-xs font-black transition">Paid (भेज दिया)</button>
-                        </div>
-                    `;
-                }
-            }
-        });
+        function updateVideoLink() {
+            const link = document.getElementById('videoLinkInput').value.trim();
+            db.ref('videoLink').set(link).then(() => alert('✅ वीडियो लिंक सेव हो गया!'));
+        }
 
-        function approveWithdraw(id, upi, amount) {
-            if(confirm(`क्या आपने UPI (${upi}) पर ₹${amount} भेज दिए हैं?`)) {
-                db.ref('withdrawals/' + id).update({ status: 'paid' }).then(() => alert('✅ Paid मार्क हो गया!'));
-            }
+        function updateWaLink() {
+            const link = document.getElementById('waLinkInput').value.trim();
+            db.ref('whatsappLink').set(link).then(() => alert('✅ WhatsApp चैनल लिंक लाइव अपडेट हो गया!'));
+        }
+
+        function updateApkLink() {
+            const link = document.getElementById('apkLinkInput').value.trim();
+            db.ref('apkLink').set(link).then(() => alert('✅ APK डाउनलोड लिंक अपडेट हो गया!'));
         }
 
         function openModal(id) { document.getElementById(id).classList.remove('hidden'); document.getElementById(id).classList.add('flex'); }
         function closeModal(id) { document.getElementById(id).classList.add('hidden'); document.getElementById(id).classList.remove('flex'); }
     </script>
 </body>
-              </html>
+</html>
