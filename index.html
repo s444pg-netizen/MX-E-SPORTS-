@@ -50,7 +50,6 @@
 
     <!-- 2. MAIN APP CONTENT -->
     <div id="appContent" class="hidden">
-        <!-- Header -->
         <header class="bg-[#10141f] border-b border-gray-800 p-3 sticky top-0 z-40 shadow-xl">
             <div class="max-w-md mx-auto flex justify-between items-center">
                 <div class="flex items-center gap-2">
@@ -79,18 +78,18 @@
             </div>
         </div>
 
-        <!-- Video Stream Banner -->
+        <!-- External YouTube Banner (Opens directly in YouTube App) -->
         <div id="videoLinkBanner" class="max-w-md mx-auto px-3.5 pt-2 hidden">
-            <a id="streamLinkBtn" href="#" target="_blank" class="block bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white text-xs font-black p-2.5 rounded-2xl shadow-lg flex items-center justify-between transition">
-                <span class="flex items-center gap-2">🎥 लाइव मैच / वीडियो स्ट्रीम देखें</span>
-                <span class="bg-white/20 px-2 py-0.5 rounded-full text-[10px]">WATCH NOW ➔</span>
+            <a id="streamLinkBtn" href="#" onclick="openInYouTubeApp(event, this.href)" target="_blank" rel="noopener noreferrer" class="block bg-gradient-to-r from-red-600 via-red-700 to-red-600 hover:opacity-95 text-white text-xs font-black p-2.5 rounded-2xl shadow-lg flex items-center justify-between transition border border-red-500/40">
+                <span class="flex items-center gap-2">📺 YouTube पर मैच देखें & सब्सक्राइब करें</span>
+                <span class="bg-white text-red-600 px-2.5 py-0.5 rounded-full text-[10px] font-black shadow">OPEN APP ➔</span>
             </a>
         </div>
 
         <!-- TAB 1: 6 BADA BADA BUTTONS & MATCHES -->
         <section id="viewMatches" class="max-w-md mx-auto p-3.5 space-y-4">
             
-            <!-- PROMO CODE / YOUTUBE REWARD CLAIM CARD (NEW!) -->
+            <!-- YouTube Promo Code Box -->
             <div class="bg-gradient-to-r from-yellow-500/10 via-orange-500/10 to-yellow-500/10 p-3 rounded-2xl border border-yellow-500/30 flex items-center gap-2 shadow-lg">
                 <span class="text-2xl">🎟️</span>
                 <div class="flex-1">
@@ -274,11 +273,13 @@
         </nav>
     </div>
 
-    <!-- MODAL: JOIN MATCH -->
+    <!-- ========================================== -->
+    <!-- MODAL: JOIN MATCH WITH SLOT SELECTION GRID -->
+    <!-- ========================================== -->
     <div id="joinModal" class="fixed inset-0 bg-black/85 hidden items-center justify-center p-4 z-50 overflow-y-auto">
-        <div class="bg-[#10141f] border border-yellow-500/40 p-5 rounded-3xl w-full max-w-xs space-y-3 shadow-2xl my-auto">
+        <div class="bg-[#10141f] border border-yellow-500/40 p-5 rounded-3xl w-full max-w-sm space-y-3 shadow-2xl my-auto">
             <div class="flex justify-between items-center border-b border-gray-800 pb-2">
-                <h3 class="font-black text-yellow-400 text-sm">मैच जॉइन कन्फर्मेशन</h3>
+                <h3 class="font-black text-yellow-400 text-sm">मैच जॉइन व स्लॉट चयन</h3>
                 <button onclick="closeModal('joinModal')" class="text-gray-400 font-bold">&times;</button>
             </div>
             
@@ -296,9 +297,28 @@
                 <input id="joinP2Uid" type="text" placeholder="प्लेयर 2 की Free Fire UID" class="w-full p-2 rounded-xl bg-[#090c13] border border-gray-800 text-xs text-white">
             </div>
 
+            <!-- INTERACTIVE SLOT PICKER SECTION -->
+            <div class="pt-1 border-t border-gray-800 space-y-1.5">
+                <div class="flex justify-between items-center">
+                    <p class="text-[10px] text-gray-300 font-black">अपना स्लॉट चुनें (Tap to Select Slot):</p>
+                    <span id="selectedSlotBadge" class="text-[10px] text-yellow-400 font-black bg-yellow-500/10 px-2 py-0.5 rounded border border-yellow-500/30">कोई स्लॉट नहीं चुना</span>
+                </div>
+
+                <!-- Grid of Slots (2, 20, 48 etc.) -->
+                <div id="slotGridContainer" class="grid grid-cols-6 sm:grid-cols-8 gap-1.5 max-h-36 overflow-y-auto p-2 bg-[#090c13] rounded-2xl border border-gray-800 scrollbar-none">
+                    <!-- Dynamically generated -->
+                </div>
+
+                <div class="flex justify-between items-center text-[9px] text-gray-500 px-1 font-bold">
+                    <span>🟢 खाली (Available)</span>
+                    <span>🟡 चुना हुआ (Selected)</span>
+                    <span>🔴 बुक (Booked)</span>
+                </div>
+            </div>
+
             <div class="pt-2">
                 <button onclick="processMatchJoin()" class="w-full bg-gradient-to-r from-yellow-500 to-orange-500 hover:opacity-90 text-black font-black py-2.5 rounded-xl text-xs shadow-lg transition">
-                    कन्फर्म जॉइन (Coin Pay)
+                    कन्फर्म स्लॉट & जॉइन करें
                 </button>
             </div>
         </div>
@@ -307,7 +327,7 @@
     <!-- MODAL: PLAYERS LIST -->
     <div id="viewPlayersModal" class="fixed inset-0 bg-black/85 hidden items-center justify-center p-4 z-50">
         <div class="bg-[#10141f] border border-gray-800 p-5 rounded-3xl w-full max-w-xs max-h-[75vh] flex flex-col shadow-2xl">
-            <h3 class="font-black text-yellow-400 text-sm mb-2">👥 इस मैच में जॉइन हुए खिलाड़ी</h3>
+            <h3 class="font-black text-yellow-400 text-sm mb-2">👥 इस मैच में जॉइन हुए खिलाड़ी व स्लॉट</h3>
             <div id="joinedPlayersContent" class="overflow-y-auto flex-1 space-y-2 text-xs divide-y divide-gray-800/80 pr-1"></div>
             <button onclick="closeModal('viewPlayersModal')" class="mt-3 bg-gray-800 text-gray-200 font-bold py-2 rounded-xl text-xs">बंद करें</button>
         </div>
@@ -412,7 +432,7 @@
         </div>
     </div>
 
-    <!-- JAVASCRIPT -->
+    <!-- JAVASCRIPT LOGIC -->
     <script>
         const firebaseConfig = {
             apiKey: "1:490438093989:web:45311a4b2cbe6f6f4b714c",
@@ -426,6 +446,7 @@
         let myCurrentBalance = 0;
         let activeMatch = null;
         let selectedModeFilter = 'ALL';
+        let currentlyChosenSlot = null;
 
         let cachedMatches = {};
         let cachedParticipants = {};
@@ -444,6 +465,16 @@
             listenDynamicLinks();
             initDataListeners();
         };
+
+        // YOUTUBE LINK OPEN DIRECTLY IN YOUTUBE APP
+        function openInYouTubeApp(event, url) {
+            event.preventDefault();
+            if(!url || url === '#' || url.includes('YAHAN_')) {
+                return alert('एडमिन ने अभी यूट्यूब लिंक नहीं डाला है!');
+            }
+            // Opens external intent/app
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
 
         function listenDynamicLinks() {
             db.ref('notice').on('value', snap => {
@@ -582,9 +613,7 @@
 
             if(newUid !== oldUid) {
                 db.ref('users/' + newUid).once('value', snap => {
-                    if(snap.exists()) {
-                        return alert('यह नई UID पहले से किसी दूसरे खिलाड़ी के पास रजिस्टर्ड है!');
-                    }
+                    if(snap.exists()) return alert('यह नई UID पहले से किसी दूसरे खिलाड़ी के पास रजिस्टर्ड है!');
 
                     const updatedData = { ...currentUser, name: newName, uid: newUid, pass: newPass };
 
@@ -772,12 +801,16 @@
             }
         }
 
+        // ========================================================
+        // OPEN JOIN MODAL & DYNAMICALLY GENERATE EXACT SLOT GRID
+        // ========================================================
         function openJoinModal(id) {
             if(currentUser && currentUser.isBlocked) return alert("❌ आपका अकाउंट एडमिन द्वारा ब्लॉक कर दिया गया है!");
 
             activeMatch = cachedMatches[id];
             if(!activeMatch) return;
             activeMatch.id = id;
+            currentlyChosenSlot = null; // Reset selection
 
             const matchMode = (activeMatch.mode || '').toUpperCase();
             const isDuo = (matchMode.includes('2VS2') || activeMatch.title.toLowerCase().includes('duo'));
@@ -786,17 +819,75 @@
             document.getElementById('joinFeeWarning').innerText = `एंट्री फीस: ₹${totalCost} (वॉलेट से कटेंगे)`;
             document.getElementById('joinP1Name').value = currentUser.name;
             document.getElementById('joinP1Uid').value = currentUser.uid;
+            document.getElementById('selectedSlotBadge').innerText = "कोई स्लॉट नहीं चुना";
+            document.getElementById('selectedSlotBadge').className = "text-[10px] text-yellow-400 font-black bg-yellow-500/10 px-2 py-0.5 rounded border border-yellow-500/30";
 
             if(isDuo) document.getElementById('duoFields').classList.remove('hidden');
             else document.getElementById('duoFields').classList.add('hidden');
+
+            // POPULATE INTERACTIVE SLOT GRID (2, 20, 48 etc.)
+            const totalSlots = Number(activeMatch.slots) || 48;
+            const matchParts = cachedParticipants[id] || {};
+            
+            // Find which slot numbers are already taken
+            const bookedSlots = new Set();
+            for(let key in matchParts) {
+                const p = matchParts[key];
+                if(p.slotNumber) bookedSlots.add(Number(p.slotNumber));
+            }
+
+            const gridContainer = document.getElementById('slotGridContainer');
+            gridContainer.innerHTML = '';
+
+            for(let i = 1; i <= totalSlots; i++) {
+                const isBooked = bookedSlots.has(i);
+                const btn = document.createElement('button');
+                btn.type = "button";
+                btn.id = `slot_btn_${i}`;
+                btn.innerText = `#${i}`;
+
+                if(isBooked) {
+                    btn.className = "py-2 rounded-xl text-xs font-black bg-red-950/70 border border-red-800 text-red-500 cursor-not-allowed opacity-60";
+                    btn.title = "यह स्लॉट बुक हो चुका है";
+                } else {
+                    btn.className = "slot-select-btn py-2 rounded-xl text-xs font-black bg-[#10141f] border border-gray-700 hover:border-yellow-500 text-gray-200 transition active:scale-95";
+                    btn.onclick = () => selectSlot(i);
+                }
+
+                gridContainer.appendChild(btn);
+            }
 
             document.getElementById('joinModal').classList.remove('hidden');
             document.getElementById('joinModal').classList.add('flex');
         }
 
+        // SELECT SLOT INTERACTIVELY
+        function selectSlot(slotNum) {
+            currentlyChosenSlot = slotNum;
+
+            document.querySelectorAll('.slot-select-btn').forEach(b => {
+                b.className = "slot-select-btn py-2 rounded-xl text-xs font-black bg-[#10141f] border border-gray-700 hover:border-yellow-500 text-gray-200 transition active:scale-95";
+            });
+
+            const selectedBtn = document.getElementById(`slot_btn_${slotNum}`);
+            if(selectedBtn) {
+                selectedBtn.className = "slot-select-btn py-2 rounded-xl text-xs font-black bg-gradient-to-r from-yellow-500 to-orange-500 text-black border-2 border-yellow-400 shadow-lg scale-105 transition";
+            }
+
+            const badge = document.getElementById('selectedSlotBadge');
+            badge.innerText = `चुना गया स्लॉट: #${slotNum}`;
+            badge.className = "text-[10px] text-black font-black bg-yellow-500 px-2.5 py-0.5 rounded-full border border-yellow-400 shadow";
+        }
+
+        // PROCESS MATCH JOIN WITH REQUIRED SLOT
         function processMatchJoin() {
             if(!activeMatch) return;
             if(currentUser && currentUser.isBlocked) return alert("❌ आपका अकाउंट ब्लॉक है!");
+
+            // MANDATORY SLOT CHECK
+            if(!currentlyChosenSlot) {
+                return alert("⚠️ कृपया पहले अपना स्लॉट नंबर चुनें (Tap on an available Slot)!");
+            }
 
             const matchMode = (activeMatch.mode || '').toUpperCase();
             const isDuo = (matchMode.includes('2VS2') || activeMatch.title.toLowerCase().includes('duo'));
@@ -827,6 +918,9 @@
                     if(c.p1Uid === currentUser.uid || c.p2Uid === currentUser.uid) {
                         return alert('आप पहले से इस मैच में जॉइन हैं!');
                     }
+                    if(Number(c.slotNumber) === currentlyChosenSlot) {
+                        return alert(`⚠️ स्लॉट #${currentlyChosenSlot} अभी किसी अन्य खिलाड़ी ने बुक कर लिया! कृपया कोई दूसरा स्लॉट चुनें।`);
+                    }
                 }
 
                 const maxLimit = Number(activeMatch.slots) || 48;
@@ -834,6 +928,7 @@
                     return alert(`⚠️ यह मैच पूरी तरह भर चुका है (Match Full)!`);
                 }
 
+                // DEDUCT COIN & SAVE SLOT
                 const newBal = myCurrentBalance - totalCost;
                 db.ref('users/' + currentUser.uid).update({ balance: newBal });
 
@@ -842,15 +937,17 @@
                     p1Uid: currentUser.uid,
                     p2Name: p2Name || null,
                     p2Uid: p2Uid || null,
+                    slotNumber: currentlyChosenSlot,
                     type: isDuo ? 'Duo' : 'Solo',
                     time: Date.now()
                 }).then(() => {
-                    alert(`🎉 मैच सफलतापूर्वक जॉइन हो गया!\n₹${totalCost} वॉलेट से काट लिए गए।`);
+                    alert(`🎉 मैच सफलतापूर्वक जॉइन हो गया!\nआपका स्लॉट #${currentlyChosenSlot} बुक हो चुका है।\n₹${totalCost} वॉलेट से काट लिए गए।`);
                     closeModal('joinModal');
                 });
             });
         }
 
+        // VIEW ALL JOINED PLAYERS (WITH SLOT NUMBERS)
         function openPlayersModal(matchId) {
             const list = document.getElementById('joinedPlayersContent');
             list.innerHTML = '';
@@ -861,15 +958,20 @@
                 list.innerHTML = '<p class="text-gray-400 py-4 text-center">अभी तक किसी खिलाड़ी ने जॉइन नहीं किया।</p>';
             } else {
                 let i = 1;
-                keys.forEach(k => {
-                    const p = matchParts[k];
+                // Sort by slot number
+                const sortedPlayers = keys.map(k => matchParts[k]).sort((a,b) => (Number(a.slotNumber) || 0) - (Number(b.slotNumber) || 0));
+
+                sortedPlayers.forEach(p => {
                     list.innerHTML += `
                         <div class="py-2 flex justify-between items-center">
                             <div>
-                                <p class="font-bold text-white text-xs">${i++}. ${p.p1Name} <span class="text-yellow-400 font-mono text-[10px]">(${p.p1Uid})</span></p>
-                                ${p.p2Name ? `<p class="text-[10px] text-gray-400 pl-3">↳ Partner: ${p.p2Name} (${p.p2Uid})</p>` : ''}
+                                <p class="font-bold text-white text-xs">
+                                    <span class="text-yellow-400 font-mono font-black mr-1">[Slot #${p.slotNumber || i++}]</span> 
+                                    ${p.p1Name} <span class="text-gray-400 font-mono text-[10px]">(${p.p1Uid})</span>
+                                </p>
+                                ${p.p2Name ? `<p class="text-[10px] text-purple-400 pl-4 font-mono">↳ Duo: ${p.p2Name} (${p.p2Uid})</p>` : ''}
                             </div>
-                            <span class="text-[9px] bg-gray-800 text-gray-300 px-2 py-0.5 rounded-full font-mono">Verified</span>
+                            <span class="text-[9px] bg-green-950 text-green-400 border border-green-800 px-2 py-0.5 rounded-full font-bold">Booked</span>
                         </div>
                     `;
                 });
@@ -991,7 +1093,6 @@
             }
         }
 
-        // DEPOSIT
         function submitDeposit() {
             if(currentUser && currentUser.isBlocked) return alert("❌ आपका अकाउंट एडमिन द्वारा ब्लॉक कर दिया गया है!");
 
@@ -1014,7 +1115,6 @@
             });
         }
 
-        // WITHDRAW
         function submitWithdraw() {
             if(currentUser && currentUser.isBlocked) return alert("❌ आपका अकाउंट एडमिन द्वारा ब्लॉक कर दिया गया है!");
 
@@ -1041,7 +1141,6 @@
             });
         }
 
-        // REDEEM GOOGLE PLAY CODE
         function submitRedeemRequest() {
             if(currentUser && currentUser.isBlocked) return alert("❌ आपका अकाउंट ब्लॉक है!");
 
@@ -1067,7 +1166,6 @@
             }
         }
 
-        // CLAIM YOUTUBE PROMO CODE REWARD
         function claimPromoReward() {
             if(currentUser && currentUser.isBlocked) return alert("❌ आपका अकाउंट ब्लॉक है!");
 
@@ -1077,10 +1175,9 @@
             db.ref('promo_codes/' + inputCode).once('value', snap => {
                 const promo = snap.val();
                 if(!promo || !promo.active) {
-                    return alert('❌ यह प्रोमो कोड अमान्य (गलत) है या समाप्त हो चुका है!');
+                    return alert('❌ यह प्रोमो कोड अमान्य है या समाप्त हो चुका है!');
                 }
 
-                // Check if user already claimed this promo code
                 const claimKey = `${inputCode}_${currentUser.uid}`;
                 db.ref('promo_claims/' + claimKey).once('value', cSnap => {
                     if(cSnap.exists()) {
@@ -1090,7 +1187,6 @@
                     const bonus = Number(promo.amount || 0);
                     const newBal = myCurrentBalance + bonus;
 
-                    // Update Balance & Record Claim
                     db.ref('users/' + currentUser.uid).update({ balance: newBal });
                     db.ref('promo_claims/' + claimKey).set(Date.now());
 
@@ -1106,7 +1202,6 @@
             });
         }
 
-        // RENDER PASSBOOK
         function renderPassbook() {
             const container = document.getElementById('passbookListContainer');
             if(!container || !currentUser) return;
