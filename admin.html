@@ -11,15 +11,16 @@
     <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
     <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
 </head>
-<body class="bg-gray-950 text-white min-h-screen p-3 sm:p-4 font-sans select-none pb-24">
+<body class="bg-[#080b11] text-gray-100 min-h-screen p-3 sm:p-5 font-sans select-none pb-24">
 
     <!-- Lock Screen -->
-    <div id="lockScreen" class="fixed inset-0 bg-black flex items-center justify-center p-4 z-50">
-        <div class="bg-gray-900 border border-gray-800 p-6 rounded-3xl w-full max-w-xs text-center space-y-4 shadow-2xl">
-            <h2 class="text-xl font-bold text-yellow-500">🔒 Admin Access</h2>
+    <div id="lockScreen" class="fixed inset-0 bg-black/95 flex items-center justify-center p-4 z-50">
+        <div class="bg-[#10141f] border border-yellow-500/30 p-6 rounded-3xl w-full max-w-xs text-center space-y-4 shadow-2xl">
+            <div class="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-tr from-yellow-500 to-orange-500 flex items-center justify-center text-xl font-black text-black shadow-lg">MX</div>
+            <h2 class="text-xl font-black text-yellow-400">🔒 Admin Access</h2>
             <p class="text-xs text-gray-400">एडमिन पिन दर्ज करें (Default: 1234)</p>
-            <input id="adminPin" type="password" placeholder="Enter PIN" class="w-full p-2.5 rounded-xl bg-gray-800 border border-gray-700 text-center tracking-widest text-lg focus:outline-none focus:border-yellow-500 text-white">
-            <button onclick="checkPin()" class="w-full bg-yellow-500 hover:bg-yellow-600 text-black font-black py-2.5 rounded-xl text-sm transition">लॉगिन करें</button>
+            <input id="adminPin" type="password" placeholder="Enter PIN" class="w-full p-2.5 rounded-xl bg-[#090c13] border border-gray-700 text-center tracking-widest text-lg focus:outline-none focus:border-yellow-500 text-white">
+            <button onclick="checkPin()" class="w-full bg-gradient-to-r from-yellow-500 to-orange-500 hover:opacity-90 text-black font-black py-2.5 rounded-xl text-sm transition shadow-lg">लॉगिन करें</button>
         </div>
     </div>
 
@@ -27,41 +28,44 @@
     <div id="mainDashboard" class="max-w-4xl mx-auto hidden space-y-4">
         
         <!-- Header -->
-        <header class="flex justify-between items-center bg-gray-900 p-3.5 rounded-2xl border border-gray-800 shadow-xl">
-            <div>
-                <h1 class="text-xl font-black text-yellow-500 tracking-wider">🔥 MX E-SPORTS ADMIN</h1>
-                <p class="text-[11px] text-gray-400">मास्टर कंट्रोल पैनल</p>
+        <header class="flex justify-between items-center bg-[#10141f] p-4 rounded-3xl border border-gray-800 shadow-xl">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-yellow-500 to-orange-500 flex items-center justify-center text-black font-black text-sm shadow">MX</div>
+                <div>
+                    <h1 class="text-lg font-black text-yellow-400 tracking-wider leading-none">MX E-SPORTS ADMIN</h1>
+                    <p class="text-[10px] text-gray-400 mt-0.5">मास्टर कंट्रोल पैनल</p>
+                </div>
             </div>
             <button onclick="location.reload()" class="bg-red-950/60 text-red-400 border border-red-800/60 px-3 py-1.5 rounded-xl text-xs font-bold hover:bg-red-900 transition">लॉगआउट</button>
         </header>
 
-        <!-- 4 MAIN REQUESTED MENUS -->
-        <nav class="flex bg-gray-900 p-1.5 rounded-2xl border border-gray-800 text-xs font-bold gap-1 shadow-lg overflow-x-auto">
-            <button onclick="switchAdminTab('matches')" id="btnTabMatches" class="flex-1 py-2 px-2 rounded-xl bg-yellow-500 text-black shadow-md transition whitespace-nowrap font-bold">
-                🎮 1. क्रिएट टूर्नामेंट
+        <!-- 4 MAIN TABS -->
+        <nav class="flex bg-[#10141f] p-1.5 rounded-2xl border border-gray-800 text-xs font-bold gap-1 shadow-lg overflow-x-auto scrollbar-none">
+            <button onclick="switchAdminTab('matches')" id="btnTabMatches" class="flex-1 py-2 px-2.5 rounded-xl bg-gradient-to-r from-yellow-500 to-orange-500 text-black shadow-md transition whitespace-nowrap font-black">
+                🎮 1. टूर्नामेंट्स
             </button>
-            <button onclick="switchAdminTab('walletCenter')" id="btnTabWallet" class="flex-1 py-2 px-2 rounded-xl text-gray-400 hover:text-white transition whitespace-nowrap font-bold">
-                💰 2. वॉलेट (डिपॉजिट, विड्रॉल & रिडीम)
+            <button onclick="switchAdminTab('walletCenter')" id="btnTabWallet" class="flex-1 py-2 px-2.5 rounded-xl text-gray-400 hover:text-white transition whitespace-nowrap font-bold flex items-center justify-center gap-1">
+                <span>💰 2. वॉलेट & रिडीम</span>
+                <span id="rdmBadge" class="hidden bg-red-600 text-white text-[9px] px-1.5 py-0.2 rounded-full font-black animate-pulse">!</span>
             </button>
-            <button onclick="switchAdminTab('playerHistory')" id="btnTabHistory" class="flex-1 py-2 px-2 rounded-xl text-gray-400 hover:text-white transition whitespace-nowrap font-bold">
+            <button onclick="switchAdminTab('playerHistory')" id="btnTabHistory" class="flex-1 py-2 px-2.5 rounded-xl text-gray-400 hover:text-white transition whitespace-nowrap font-bold">
                 👥 3. प्लेयर हिस्ट्री & हिसाब
             </button>
-            <button onclick="switchAdminTab('linksBroadcast')" id="btnTabLinks" class="flex-1 py-2 px-2 rounded-xl text-gray-400 hover:text-white transition whitespace-nowrap font-bold">
+            <button onclick="switchAdminTab('linksBroadcast')" id="btnTabLinks" class="flex-1 py-2 px-2.5 rounded-xl text-gray-400 hover:text-white transition whitespace-nowrap font-bold">
                 🔗 4. लिंक व ब्रॉडकास्ट
             </button>
         </nav>
 
         <!-- ========================================== -->
-        <!-- MENU 1: CREATE TOURNAMENT & MATCHES LIST   -->
+        <!-- MENU 1: CREATE TOURNAMENT                  -->
         <!-- ========================================== -->
         <section id="secMatches" class="space-y-4">
-            <!-- Create Match Form -->
-            <div class="bg-gray-900 p-4 sm:p-5 rounded-2xl border border-gray-800 shadow-xl space-y-3">
-                <h2 class="text-sm font-bold text-orange-400">➕ नया टूर्नामेंट बनाएँ</h2>
+            <div class="bg-[#10141f] p-5 rounded-3xl border border-gray-800 shadow-xl space-y-3">
+                <h2 class="text-sm font-black text-orange-400">➕ नया टूर्नामेंट बनाएँ</h2>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                     <div>
-                        <label class="text-[10px] text-gray-400 block mb-1">गेम मोड चुनें:</label>
-                        <select id="gameMode" onchange="togglePerKillInput()" class="w-full p-2.5 rounded-lg bg-gray-800 border border-gray-700 text-xs text-yellow-400 font-bold focus:outline-none">
+                        <label class="text-[10px] text-gray-400 block mb-1 font-bold">गेम मोड चुनें:</label>
+                        <select id="gameMode" onchange="togglePerKillInput()" class="w-full p-2.5 rounded-xl bg-[#090c13] border border-gray-700 text-xs text-yellow-400 font-bold focus:outline-none">
                             <option value="CLASH SQUAD 1VS1">CLASH SQUAD 1VS1 (No Per Kill)</option>
                             <option value="CLASH SQUAD 2VS2">CLASH SQUAD 2VS2 (No Per Kill)</option>
                             <option value="SURVIVOR">SURVIVOR (With Per Kill)</option>
@@ -71,42 +75,43 @@
                         </select>
                     </div>
                     <div>
-                        <label class="text-[10px] text-gray-400 block mb-1">मैच का नाम:</label>
-                        <input id="title" type="text" placeholder="उदा: Bermuda Solo Battle #1" class="w-full p-2.5 rounded-lg bg-gray-800 border border-gray-700 text-xs text-white">
+                        <label class="text-[10px] text-gray-400 block mb-1 font-bold">मैच का नाम:</label>
+                        <input id="title" type="text" placeholder="उदा: Bermuda Solo Battle #1" class="w-full p-2.5 rounded-xl bg-[#090c13] border border-gray-700 text-xs text-white">
                     </div>
-                    <input id="time" type="text" placeholder="तारीख और समय (उदा: Today 8:00 PM)" class="p-2.5 rounded-lg bg-gray-800 border border-gray-700 text-xs text-white">
-                    <input id="fee" type="number" placeholder="एंट्री फीस प्रति खिलाड़ी (₹)" class="p-2.5 rounded-lg bg-gray-800 border border-gray-700 text-xs text-white">
-                    <input id="prize" type="number" placeholder="प्राइज पूल (₹)" class="p-2.5 rounded-lg bg-gray-800 border border-gray-700 text-xs text-white">
+                    <input id="time" type="text" placeholder="तारीख और समय (उदा: Today 8:00 PM)" class="p-2.5 rounded-xl bg-[#090c13] border border-gray-700 text-xs text-white">
+                    <input id="fee" type="number" placeholder="एंट्री फीस प्रति खिलाड़ी (₹)" class="p-2.5 rounded-xl bg-[#090c13] border border-gray-700 text-xs text-white">
+                    <input id="prize" type="number" placeholder="प्राइज पूल (₹)" class="p-2.5 rounded-xl bg-[#090c13] border border-gray-700 text-xs text-white">
                     
                     <div id="perKillBox">
-                        <input id="perKill" type="number" placeholder="प्रति किल प्राइज (Per Kill ₹)" class="w-full p-2.5 rounded-lg bg-gray-800 border border-orange-500/40 text-xs text-orange-400 font-bold">
+                        <input id="perKill" type="number" placeholder="प्रति किल प्राइज (Per Kill ₹)" class="w-full p-2.5 rounded-xl bg-[#090c13] border border-orange-500/40 text-xs text-orange-400 font-bold">
                     </div>
 
-                    <input id="slots" type="number" placeholder="टोटल स्लॉट्स (उदा: 48)" value="48" class="p-2.5 rounded-lg bg-gray-800 border border-gray-700 text-xs text-white">
-                    <button onclick="createMatch()" class="md:col-span-2 bg-yellow-500 hover:bg-yellow-600 text-black font-black py-2.5 rounded-lg text-xs transition">मैच पब्लिश करें</button>
+                    <input id="slots" type="number" placeholder="टोटल स्लॉट्स (उदा: 48)" value="48" class="p-2.5 rounded-xl bg-[#090c13] border border-gray-700 text-xs text-white">
+                    <button onclick="createMatch()" class="md:col-span-2 bg-gradient-to-r from-yellow-500 to-orange-500 hover:opacity-90 text-black font-black py-2.5 rounded-xl text-xs transition shadow-lg">मैच पब्लिश करें</button>
                 </div>
             </div>
 
             <!-- Matches List -->
             <div class="space-y-3">
-                <h2 class="text-sm font-bold text-orange-400">📊 लाइव / अपकमिंग मैचेस</h2>
+                <h2 class="text-sm font-black text-orange-400">📊 लाइव / अपकमिंग मैचेस</h2>
                 <div id="matchesList" class="space-y-3"></div>
             </div>
         </section>
 
         <!-- ======================================================== -->
-        <!-- MENU 2: WALLET CENTER (DEPOSIT + WITHDRAW + REDEEM CODE) -->
+        <!-- MENU 2: WALLET, WITHDRAW, REDEEM & PROMO CODES           -->
         <!-- ======================================================== -->
         <section id="secWalletCenter" class="space-y-4 hidden">
-            <!-- Sub Navigation for Wallet Center -->
-            <div class="flex bg-gray-900 p-1.5 rounded-2xl border border-gray-800 text-xs font-bold gap-1 shadow">
-                <button onclick="switchWalletSubTab('dep')" id="wTabDep" class="flex-1 py-1.5 rounded-xl bg-green-600 text-white font-bold">➕ डिपॉजिट्स</button>
-                <button onclick="switchWalletSubTab('wth')" id="wTabWth" class="flex-1 py-1.5 rounded-xl text-gray-400">💸 विड्रॉल्स</button>
-                <button onclick="switchWalletSubTab('rdm')" id="wTabRdm" class="flex-1 py-1.5 rounded-xl text-gray-400">🎁 रिडीम कोड्स</button>
+            <!-- 4 Sub Tabs -->
+            <div class="flex bg-[#10141f] p-1.5 rounded-2xl border border-gray-800 text-xs font-bold gap-1 shadow">
+                <button onclick="switchWalletSubTab('dep')" id="wTabDep" class="flex-1 py-2 rounded-xl bg-green-600 text-white font-bold">➕ डिपॉजिट्स</button>
+                <button onclick="switchWalletSubTab('wth')" id="wTabWth" class="flex-1 py-2 rounded-xl text-gray-400 font-bold">💸 विड्रॉल्स</button>
+                <button onclick="switchWalletSubTab('rdm')" id="wTabRdm" class="flex-1 py-2 rounded-xl text-gray-400 font-bold">🎁 रिडीम कोड्स</button>
+                <button onclick="switchWalletSubTab('prm')" id="wTabPrm" class="flex-1 py-2 rounded-xl text-gray-400 font-bold">🎟️ प्रोमो कोड</button>
             </div>
 
-            <!-- 1. DEPOSITS SECTION -->
-            <div id="subSecDep" class="bg-gray-900 p-4 rounded-2xl border border-gray-800 shadow-xl space-y-3">
+            <!-- 1. DEPOSITS -->
+            <div id="subSecDep" class="bg-[#10141f] p-4 rounded-3xl border border-gray-800 shadow-xl space-y-3">
                 <div class="flex justify-between items-center border-b border-gray-800 pb-2">
                     <h2 class="text-sm font-bold text-green-400">➕ ऐड मनी रिक्वेस्ट्स (Deposits)</h2>
                     <span class="text-[10px] text-gray-400">Approve दबाते ही बैलेंस खिलाड़ी के खाते में जुड़ जाएगा</span>
@@ -114,8 +119,8 @@
                 <div id="depositRequests" class="space-y-2 text-xs min-h-[120px]"></div>
             </div>
 
-            <!-- 2. WITHDRAWALS SECTION -->
-            <div id="subSecWth" class="bg-gray-900 p-4 rounded-2xl border border-gray-800 shadow-xl space-y-3 hidden">
+            <!-- 2. WITHDRAWALS -->
+            <div id="subSecWth" class="bg-[#10141f] p-4 rounded-3xl border border-gray-800 shadow-xl space-y-3 hidden">
                 <div class="flex justify-between items-center border-b border-gray-800 pb-2">
                     <h2 class="text-sm font-bold text-yellow-400">💸 विड्रॉल रिक्वेस्ट्स (पैसे भेजना है)</h2>
                     <span class="text-[10px] text-gray-400">खिलाड़ी की UPI ID पर पैसे भेजकर 'Paid' दबाएँ</span>
@@ -123,16 +128,38 @@
                 <div id="withdrawRequests" class="space-y-2 text-xs min-h-[120px]"></div>
             </div>
 
-            <!-- 3. REDEEM CODE REQUESTS SECTION (NEW!) -->
-            <div id="subSecRdm" class="bg-gray-900 p-4 rounded-2xl border border-purple-500/30 shadow-xl space-y-3 hidden">
+            <!-- 3. REDEEM CODE REQUESTS (FIXED REALTIME LIST) -->
+            <div id="subSecRdm" class="bg-[#10141f] p-4 rounded-3xl border border-purple-500/30 shadow-xl space-y-3 hidden">
                 <div class="flex justify-between items-center border-b border-gray-800 pb-2">
                     <div>
                         <h2 class="text-sm font-bold text-purple-400">🎁 Google Play रिडीम कोड रिक्वेस्ट्स</h2>
-                        <p class="text-[10px] text-gray-400">यहाँ असली रिडीम कोड दर्ज करके खिलाड़ी को भेजें</p>
+                        <p class="text-[10px] text-gray-400">खिलाड़ियों द्वारा माँगे गए कोड यहाँ दिखेंगे</p>
                     </div>
                 </div>
                 <div id="redeemRequestsList" class="space-y-3 text-xs min-h-[120px]">
                     <p class="text-gray-500 text-center py-6 text-xs">कोई रिडीम कोड रिक्वेस्ट नहीं है।</p>
+                </div>
+            </div>
+
+            <!-- 4. CREATE PROMO / YOUTUBE REWARD CODES (NEW FEATURE!) -->
+            <div id="subSecPrm" class="bg-[#10141f] p-4 rounded-3xl border border-yellow-500/30 shadow-xl space-y-4 hidden">
+                <div class="border-b border-gray-800 pb-2">
+                    <h2 class="text-sm font-black text-yellow-400">🎟️ YouTube प्रोमो / रिवॉर्ड कोड बनाएँ</h2>
+                    <p class="text-[10px] text-gray-400">कोड (जैसे MX20) और अमाउंट डालें, खिलाड़ी ऐप में डालकर कॉइन जीतेंगे</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <input id="newPromoCode" type="text" placeholder="कोड का नाम (उदा: MX20)" class="p-2.5 rounded-xl bg-[#090c13] border border-gray-700 text-xs text-yellow-400 font-mono font-bold uppercase">
+                    <input id="newPromoAmount" type="number" placeholder="रिवॉर्ड अमाउंट (उदा: 20)" class="p-2.5 rounded-xl bg-[#090c13] border border-gray-700 text-xs text-green-400 font-bold">
+                    <button onclick="createPromoCode()" class="bg-gradient-to-r from-yellow-500 to-orange-500 hover:opacity-90 text-black font-black py-2.5 rounded-xl text-xs transition shadow">
+                        नया कोड बनाएँ ➔
+                    </button>
+                </div>
+
+                <!-- Active Promo Codes List -->
+                <div class="space-y-2 pt-2 border-t border-gray-800">
+                    <p class="text-[11px] font-bold text-gray-400">एक्टिव प्रोमो कोड्स:</p>
+                    <div id="activePromoList" class="space-y-2 text-xs"></div>
                 </div>
             </div>
         </section>
@@ -143,32 +170,31 @@
         <section id="secPlayerHistory" class="space-y-4 hidden">
             <!-- Stats & Quick Coin Tool -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div class="bg-gray-900 p-4 rounded-2xl border border-gray-800 shadow flex justify-between items-center">
+                <div class="bg-[#10141f] p-4 rounded-3xl border border-gray-800 shadow flex justify-between items-center">
                     <div>
                         <p class="text-xs text-gray-400 font-bold">टोटल रजिस्टर्ड खिलाड़ी</p>
                         <p id="totalUsersCount" class="text-2xl font-black text-yellow-400 font-mono">0</p>
                     </div>
                     <span class="text-3xl">👥</span>
                 </div>
-                <div class="bg-gray-900 p-3.5 rounded-2xl border border-yellow-500/30 shadow space-y-1.5">
+                <div class="bg-[#10141f] p-3.5 rounded-3xl border border-yellow-500/30 shadow space-y-1.5">
                     <p class="text-xs font-bold text-yellow-400">🎁 सीधे कॉइन भेजें (Reward)</p>
                     <div class="flex gap-1.5">
-                        <input id="rewardUid" type="text" placeholder="FF UID" class="p-1.5 text-xs bg-gray-800 rounded-lg border border-gray-700 flex-1 text-white">
-                        <input id="rewardAmount" type="number" placeholder="₹" class="p-1.5 text-xs bg-gray-800 rounded-lg border border-gray-700 w-16 text-white">
+                        <input id="rewardUid" type="text" placeholder="FF UID" class="p-1.5 text-xs bg-[#090c13] rounded-lg border border-gray-700 flex-1 text-white">
+                        <input id="rewardAmount" type="number" placeholder="₹" class="p-1.5 text-xs bg-[#090c13] rounded-lg border border-gray-700 w-16 text-white">
                         <button onclick="sendCoinsToUser()" class="bg-yellow-500 hover:bg-yellow-600 text-black px-2.5 py-1.5 rounded-lg font-black text-xs">भेजें</button>
                     </div>
                 </div>
             </div>
 
-            <!-- User Search & Full Cards List -->
-            <div class="bg-gray-900 p-4 sm:p-5 rounded-2xl border border-gray-800 shadow-xl space-y-3">
+            <div class="bg-[#10141f] p-4 sm:p-5 rounded-3xl border border-gray-800 shadow-xl space-y-3">
                 <div class="flex justify-between items-center">
                     <h2 class="text-sm font-bold text-yellow-400">📋 खिलाड़ी इतिहास & पूरा हिसाब-किताब</h2>
                     <span class="text-[10px] text-gray-400">लाइव लेजर</span>
                 </div>
                 
                 <div class="relative">
-                    <input id="searchUserUid" type="text" onkeyup="filterUsers()" placeholder="खिलाड़ी की UID, नाम या मोबाइल से खोजें..." class="w-full p-2.5 pl-8 rounded-xl bg-gray-800 border border-gray-700 text-xs text-white focus:outline-none focus:border-yellow-500">
+                    <input id="searchUserUid" type="text" onkeyup="filterUsers()" placeholder="खिलाड़ी की UID, नाम या मोबाइल से खोजें..." class="w-full p-2.5 pl-8 rounded-xl bg-[#090c13] border border-gray-700 text-xs text-white focus:outline-none focus:border-yellow-500">
                     <span class="absolute left-2.5 top-2.5 text-gray-400 text-xs">🔍</span>
                 </div>
 
@@ -182,42 +208,42 @@
         <!-- MENU 4: LINKS & BROADCAST CENTER           -->
         <!-- ========================================== -->
         <section id="secLinksBroadcast" class="space-y-4 hidden">
-            <div class="bg-gray-900 p-5 rounded-2xl border border-gray-800 shadow-xl space-y-4">
+            <div class="bg-[#10141f] p-5 rounded-3xl border border-gray-800 shadow-xl space-y-4">
                 <h2 class="text-sm font-bold text-yellow-400">🔗 लिंक व ब्रॉडकास्ट सेटिंग्स (ऐप में तुरंत बदलेगा)</h2>
                 
-                <!-- 1. Live Notice -->
-                <div class="bg-gray-950 p-3.5 rounded-xl border border-gray-800 space-y-2">
+                <!-- Notice -->
+                <div class="bg-[#090c13] p-3.5 rounded-2xl border border-gray-800 space-y-2">
                     <p class="text-xs font-bold text-orange-400">📢 1. ऐप में दौड़ने वाला लाइव नोटिस:</p>
                     <div class="flex gap-2">
-                        <input id="noticeInput" type="text" placeholder="उदा: आज शाम 8 बजे ₹0 एंट्री फ्री मैच है..." class="flex-1 p-2 bg-gray-900 rounded-lg border border-gray-700 text-xs text-white">
-                        <button onclick="updateNotice()" class="bg-yellow-500 text-black px-3 py-1.5 rounded-lg font-bold text-xs">अपडेट</button>
+                        <input id="noticeInput" type="text" placeholder="उदा: आज शाम 8 बजे ₹0 एंट्री फ्री मैच है..." class="flex-1 p-2 bg-[#10141f] rounded-xl border border-gray-700 text-xs text-white">
+                        <button onclick="updateNotice()" class="bg-yellow-500 text-black px-3.5 py-1.5 rounded-xl font-bold text-xs">अपडेट</button>
                     </div>
                 </div>
 
-                <!-- 2. Video Stream Link -->
-                <div class="bg-gray-950 p-3.5 rounded-xl border border-gray-800 space-y-2">
+                <!-- Video Link -->
+                <div class="bg-[#090c13] p-3.5 rounded-2xl border border-gray-800 space-y-2">
                     <p class="text-xs font-bold text-red-400">🎥 2. यूट्यूब / लाइव वीडियो स्ट्रीम लिंक:</p>
                     <div class="flex gap-2">
-                        <input id="videoLinkInput" type="text" placeholder="https://youtube.com/..." class="flex-1 p-2 bg-gray-900 rounded-lg border border-gray-700 text-xs text-white">
-                        <button onclick="updateVideoLink()" class="bg-red-600 text-white px-3 py-1.5 rounded-lg font-bold text-xs">सेव</button>
+                        <input id="videoLinkInput" type="text" placeholder="https://youtube.com/..." class="flex-1 p-2 bg-[#10141f] rounded-xl border border-gray-700 text-xs text-white">
+                        <button onclick="updateVideoLink()" class="bg-red-600 text-white px-3.5 py-1.5 rounded-xl font-bold text-xs">सेव</button>
                     </div>
                 </div>
 
-                <!-- 3. WhatsApp Channel Link -->
-                <div class="bg-gray-950 p-3.5 rounded-xl border border-gray-800 space-y-2">
+                <!-- WhatsApp Link -->
+                <div class="bg-[#090c13] p-3.5 rounded-2xl border border-gray-800 space-y-2">
                     <p class="text-xs font-bold text-green-400">💬 3. ऑफिशियल WhatsApp चैनल / ग्रुप लिंक:</p>
                     <div class="flex gap-2">
-                        <input id="waLinkInput" type="text" placeholder="https://whatsapp.com/channel/..." class="flex-1 p-2 bg-gray-900 rounded-lg border border-gray-700 text-xs text-white">
-                        <button onclick="updateWaLink()" class="bg-green-600 text-white px-3 py-1.5 rounded-lg font-bold text-xs">सेव</button>
+                        <input id="waLinkInput" type="text" placeholder="https://whatsapp.com/channel/..." class="flex-1 p-2 bg-[#10141f] rounded-xl border border-gray-700 text-xs text-white">
+                        <button onclick="updateWaLink()" class="bg-green-600 text-white px-3.5 py-1.5 rounded-xl font-bold text-xs">सेव</button>
                     </div>
                 </div>
 
-                <!-- 4. Direct APK Download Link -->
-                <div class="bg-gray-950 p-3.5 rounded-xl border border-gray-800 space-y-2">
+                <!-- APK Download Link -->
+                <div class="bg-[#090c13] p-3.5 rounded-2xl border border-gray-800 space-y-2">
                     <p class="text-xs font-bold text-blue-400">📥 4. डायरेक्ट APK डाउनलोड लिंक (बटन के लिए):</p>
                     <div class="flex gap-2">
-                        <input id="apkLinkInput" type="text" placeholder="https://github.com/.../app.apk" class="flex-1 p-2 bg-gray-900 rounded-lg border border-gray-700 text-xs text-white">
-                        <button onclick="updateApkLink()" class="bg-blue-600 text-white px-3 py-1.5 rounded-lg font-bold text-xs">सेव</button>
+                        <input id="apkLinkInput" type="text" placeholder="https://github.com/.../app.apk" class="flex-1 p-2 bg-[#10141f] rounded-xl border border-gray-700 text-xs text-white">
+                        <button onclick="updateApkLink()" class="bg-blue-600 text-white px-3.5 py-1.5 rounded-xl font-bold text-xs">सेव</button>
                     </div>
                 </div>
             </div>
@@ -227,7 +253,7 @@
 
     <!-- MODAL: ADD MATCH RESULT -->
     <div id="resultModal" class="fixed inset-0 bg-black/85 hidden items-center justify-center p-4 z-50 overflow-y-auto">
-        <div class="bg-gray-900 border border-yellow-500/40 p-5 rounded-3xl w-full max-w-sm space-y-3 shadow-2xl my-auto">
+        <div class="bg-[#10141f] border border-yellow-500/40 p-5 rounded-3xl w-full max-w-sm space-y-3 shadow-2xl my-auto">
             <div class="flex justify-between items-center border-b border-gray-800 pb-2">
                 <h3 class="font-black text-yellow-400 text-sm">📊 मैच रिजल्ट व Kills दर्ज करें</h3>
                 <button onclick="closeModal('resultModal')" class="text-gray-400 font-bold">&times;</button>
@@ -241,19 +267,19 @@
 
     <!-- Players Modal -->
     <div id="playersModal" class="fixed inset-0 bg-black/85 hidden items-center justify-center p-4 z-50">
-        <div class="bg-gray-900 border border-gray-700 p-5 rounded-2xl w-full max-w-md max-h-[80vh] flex flex-col shadow-2xl">
+        <div class="bg-[#10141f] border border-gray-700 p-5 rounded-3xl w-full max-w-md max-h-[80vh] flex flex-col shadow-2xl">
             <h3 class="font-bold text-yellow-400 mb-2 text-sm">👥 मैच में जॉइन किए गए खिलाड़ी</h3>
             <div id="playersListContent" class="overflow-y-auto flex-1 space-y-2 text-xs divide-y divide-gray-800"></div>
-            <button onclick="closeModal('playersModal')" class="mt-4 bg-gray-800 text-white font-bold py-2 rounded-lg text-xs">बंद करें</button>
+            <button onclick="closeModal('playersModal')" class="mt-4 bg-gray-800 text-white font-bold py-2 rounded-xl text-xs">बंद करें</button>
         </div>
     </div>
 
     <!-- JAVASCRIPT LOGIC -->
     <script>
         const firebaseConfig = {
-            apiKey: "YOUR_API_KEY",
-            databaseURL: "YOUR_DATABASE_URL",
-            projectId: "YOUR_PROJECT_ID"
+            apiKey: "1:490438093989:web:45311a4b2cbe6f6f4b714c",
+            databaseURL: "https://mx-e-sports-82b3d-default-rtdb.firebaseio.com",
+            projectId: "mx-e-sports-82b3d"
         };
         firebase.initializeApp(firebaseConfig);
         const db = firebase.database();
@@ -264,6 +290,7 @@
         let allRedeemData = {};
         let allParticipantsData = {};
         let allResultsData = {};
+        let allPromoCodesData = {};
         let activeResultMatchId = null;
 
         function checkPin() {
@@ -282,7 +309,18 @@
         function initRealtimeListeners() {
             db.ref('deposits').on('value', s => { allDepositsData = s.val() || {}; renderDeposits(); });
             db.ref('withdrawals').on('value', s => { allWithdrawalsData = s.val() || {}; renderWithdrawals(); });
-            db.ref('redeem_requests').on('value', s => { allRedeemData = s.val() || {}; renderRedeemRequests(); });
+            
+            // BULLETPROOF REDEEM REQUESTS LISTENER WITH BADGE
+            db.ref('redeem_requests').on('value', s => { 
+                allRedeemData = s.val() || {}; 
+                renderRedeemRequests(); 
+            });
+
+            db.ref('promo_codes').on('value', s => {
+                allPromoCodesData = s.val() || {};
+                renderPromoCodes();
+            });
+
             db.ref('participants').on('value', s => allParticipantsData = s.val() || {});
             db.ref('match_results').on('value', s => allResultsData = s.val() || {});
         }
@@ -295,44 +333,45 @@
             else box.classList.add('hidden');
         }
 
-        // TAB SWITCHER FOR 4 MAIN MENUS
         function switchAdminTab(tab) {
             ['secMatches', 'secWalletCenter', 'secPlayerHistory', 'secLinksBroadcast'].forEach(id => {
                 document.getElementById(id).classList.add('hidden');
             });
             ['btnTabMatches', 'btnTabWallet', 'btnTabHistory', 'btnTabLinks'].forEach(id => {
-                document.getElementById(id).className = "flex-1 py-2 px-2 rounded-xl text-gray-400 hover:text-white transition whitespace-nowrap font-bold";
+                document.getElementById(id).className = "flex-1 py-2 px-2.5 rounded-xl text-gray-400 hover:text-white transition whitespace-nowrap font-bold";
             });
 
             if(tab === 'matches') {
                 document.getElementById('secMatches').classList.remove('hidden');
-                document.getElementById('btnTabMatches').className = "flex-1 py-2 px-2 rounded-xl bg-yellow-500 text-black shadow-md transition whitespace-nowrap font-bold";
+                document.getElementById('btnTabMatches').className = "flex-1 py-2 px-2.5 rounded-xl bg-gradient-to-r from-yellow-500 to-orange-500 text-black shadow-md transition whitespace-nowrap font-black";
             } else if(tab === 'walletCenter') {
                 document.getElementById('secWalletCenter').classList.remove('hidden');
-                document.getElementById('btnTabWallet').className = "flex-1 py-2 px-2 rounded-xl bg-yellow-500 text-black shadow-md transition whitespace-nowrap font-bold";
+                document.getElementById('btnTabWallet').className = "flex-1 py-2 px-2.5 rounded-xl bg-gradient-to-r from-yellow-500 to-orange-500 text-black shadow-md transition whitespace-nowrap font-black";
             } else if(tab === 'playerHistory') {
                 document.getElementById('secPlayerHistory').classList.remove('hidden');
-                document.getElementById('btnTabHistory').className = "flex-1 py-2 px-2 rounded-xl bg-yellow-500 text-black shadow-md transition whitespace-nowrap font-bold";
+                document.getElementById('btnTabHistory').className = "flex-1 py-2 px-2.5 rounded-xl bg-gradient-to-r from-yellow-500 to-orange-500 text-black shadow-md transition whitespace-nowrap font-black";
             } else if(tab === 'linksBroadcast') {
                 document.getElementById('secLinksBroadcast').classList.remove('hidden');
-                document.getElementById('btnTabLinks').className = "flex-1 py-2 px-2 rounded-xl bg-yellow-500 text-black shadow-md transition whitespace-nowrap font-bold";
+                document.getElementById('btnTabLinks').className = "flex-1 py-2 px-2.5 rounded-xl bg-gradient-to-r from-yellow-500 to-orange-500 text-black shadow-md transition whitespace-nowrap font-black";
             }
         }
 
-        // SUB-TABS FOR MENU 2 (WALLET CENTER)
         function switchWalletSubTab(sub) {
-            ['subSecDep', 'subSecWth', 'subSecRdm'].forEach(id => document.getElementById(id).classList.add('hidden'));
-            ['wTabDep', 'wTabWth', 'wTabRdm'].forEach(id => document.getElementById(id).className = "flex-1 py-1.5 rounded-xl text-gray-400 font-bold");
+            ['subSecDep', 'subSecWth', 'subSecRdm', 'subSecPrm'].forEach(id => document.getElementById(id).classList.add('hidden'));
+            ['wTabDep', 'wTabWth', 'wTabRdm', 'wTabPrm'].forEach(id => document.getElementById(id).className = "flex-1 py-2 rounded-xl text-gray-400 font-bold");
 
             if(sub === 'dep') {
                 document.getElementById('subSecDep').classList.remove('hidden');
-                document.getElementById('wTabDep').className = "flex-1 py-1.5 rounded-xl bg-green-600 text-white font-bold";
+                document.getElementById('wTabDep').className = "flex-1 py-2 rounded-xl bg-green-600 text-white font-bold";
             } else if(sub === 'wth') {
                 document.getElementById('subSecWth').classList.remove('hidden');
-                document.getElementById('wTabWth').className = "flex-1 py-1.5 rounded-xl bg-yellow-500 text-black font-bold";
+                document.getElementById('wTabWth').className = "flex-1 py-2 rounded-xl bg-yellow-500 text-black font-bold";
             } else if(sub === 'rdm') {
                 document.getElementById('subSecRdm').classList.remove('hidden');
-                document.getElementById('wTabRdm').className = "flex-1 py-1.5 rounded-xl bg-purple-600 text-white font-bold";
+                document.getElementById('wTabRdm').className = "flex-1 py-2 rounded-xl bg-purple-600 text-white font-bold";
+            } else if(sub === 'prm') {
+                document.getElementById('subSecPrm').classList.remove('hidden');
+                document.getElementById('wTabPrm').className = "flex-1 py-2 rounded-xl bg-gradient-to-r from-yellow-500 to-orange-500 text-black font-bold";
             }
         }
 
@@ -355,11 +394,9 @@
             const matchRef = db.ref('matches').push();
             matchRef.set({
                 id: matchRef.key,
-                mode,
-                title, time, fee, prize, perKill, slots,
+                mode, title, time, fee, prize, perKill, slots,
                 roomId: "", roomPass: "",
-                status: "upcoming",
-                winner: ""
+                status: "upcoming", winner: ""
             }).then(() => {
                 alert(`✅ [${mode}] मैच पब्लिश हो गया!`);
                 document.getElementById('title').value = '';
@@ -378,7 +415,7 @@
                 db.ref('participants/' + id).once('value', pSnap => {
                     const joinedCount = pSnap.numChildren();
                     container.innerHTML += `
-                        <div class="bg-gray-900 p-4 rounded-xl border border-gray-800 shadow space-y-3">
+                        <div class="bg-[#10141f] p-4 rounded-2xl border border-gray-800 shadow space-y-3">
                             <div class="flex justify-between items-start">
                                 <div>
                                     <div class="flex items-center gap-2">
@@ -388,19 +425,19 @@
                                     <p class="text-xs text-gray-400">समय: ${m.time} | फीस: ₹${m.fee} | प्राइज: ₹${m.prize} ${m.perKill ? '| Kill: ₹' + m.perKill : ''}</p>
                                     <p class="text-xs text-blue-400 font-semibold mt-0.5">स्लॉट्स: ${joinedCount}/${m.slots} जॉइंड | स्टेटस: <b class="${m.status === 'completed' ? 'text-green-400' : 'text-yellow-400'}">${m.status}</b></p>
                                 </div>
-                                <button onclick="deleteMatch('${id}')" class="text-red-400 text-xs bg-red-950/40 px-2 py-1 rounded border border-red-800/40">डिलीट</button>
+                                <button onclick="deleteMatch('${id}')" class="text-red-400 text-xs bg-red-950/40 px-2 py-1 rounded-xl border border-red-800/40">डिलीट</button>
                             </div>
 
                             <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
-                                <input id="rid_${id}" type="text" placeholder="Room ID" value="${m.roomId || ''}" class="p-1.5 text-xs bg-gray-800 rounded border border-gray-700 text-white">
-                                <input id="rpass_${id}" type="text" placeholder="Pass" value="${m.roomPass || ''}" class="p-1.5 text-xs bg-gray-800 rounded border border-gray-700 text-white">
-                                <button onclick="updateRoom('${id}')" class="bg-blue-600 hover:bg-blue-700 text-xs py-1.5 rounded font-semibold text-white">ID/Pass भेजें</button>
-                                <button onclick="viewPlayers('${id}')" class="bg-gray-700 hover:bg-gray-600 text-xs py-1.5 rounded font-semibold text-white">खिलाड़ी देखें (${joinedCount})</button>
+                                <input id="rid_${id}" type="text" placeholder="Room ID" value="${m.roomId || ''}" class="p-1.5 text-xs bg-[#090c13] rounded-xl border border-gray-700 text-white">
+                                <input id="rpass_${id}" type="text" placeholder="Pass" value="${m.roomPass || ''}" class="p-1.5 text-xs bg-[#090c13] rounded-xl border border-gray-700 text-white">
+                                <button onclick="updateRoom('${id}')" class="bg-blue-600 hover:bg-blue-700 text-xs py-1.5 rounded-xl font-semibold text-white">ID/Pass भेजें</button>
+                                <button onclick="viewPlayers('${id}')" class="bg-gray-800 hover:bg-gray-700 text-xs py-1.5 rounded-xl font-semibold text-white">खिलाड़ी देखें (${joinedCount})</button>
                             </div>
 
                             <div class="flex flex-col sm:flex-row gap-2 items-center pt-2 border-t border-gray-800">
-                                <input id="win_${id}" type="text" placeholder="Booyah विनर का IGN" value="${m.winner || ''}" class="flex-1 p-1.5 text-xs bg-gray-800 rounded border border-gray-700 text-white w-full sm:w-auto">
-                                <button onclick="openResultModal('${id}')" class="bg-gradient-to-r from-yellow-500 to-orange-500 text-black text-xs px-3 py-1.5 rounded-lg font-black w-full sm:w-auto">
+                                <input id="win_${id}" type="text" placeholder="Booyah विनर का IGN" value="${m.winner || ''}" class="flex-1 p-1.5 text-xs bg-[#090c13] rounded-xl border border-gray-700 text-white w-full sm:w-auto">
+                                <button onclick="openResultModal('${id}')" class="bg-gradient-to-r from-yellow-500 to-orange-500 text-black text-xs px-3 py-1.5 rounded-xl font-black w-full sm:w-auto">
                                     📊 रिजल्ट व Kills दर्ज करें
                                 </button>
                             </div>
@@ -440,8 +477,8 @@
                             <div class="pt-2 space-y-1">
                                 <p class="font-bold text-white text-xs">${p.p1Name} <span class="text-yellow-400 font-mono text-[10px]">(${p.p1Uid})</span></p>
                                 <div class="grid grid-cols-2 gap-2">
-                                    <input id="kills_${p.p1Uid}" type="number" placeholder="Kills" value="0" class="p-1 text-xs bg-gray-800 rounded border border-gray-700 text-white">
-                                    <input id="won_${p.p1Uid}" type="number" placeholder="Coins Won (₹)" value="0" class="p-1 text-xs bg-gray-800 rounded border border-gray-700 text-green-400 font-bold">
+                                    <input id="kills_${p.p1Uid}" type="number" placeholder="Kills" value="0" class="p-1 text-xs bg-[#090c13] rounded border border-gray-700 text-white">
+                                    <input id="won_${p.p1Uid}" type="number" placeholder="Coins Won (₹)" value="0" class="p-1 text-xs bg-[#090c13] rounded border border-gray-700 text-green-400 font-bold">
                                 </div>
                             </div>
                         `;
@@ -511,7 +548,7 @@
         }
 
         // ==========================================
-        // 2. WALLET CENTER (DEPOSIT, WITHDRAW, REDEEM)
+        // 2. WALLET, WITHDRAW & REDEEM MANAGEMENT
         // ==========================================
         function renderDeposits() {
             const box = document.getElementById('depositRequests');
@@ -524,12 +561,12 @@
                 if(req.status === 'pending') {
                     count++;
                     box.innerHTML += `
-                        <div class="bg-gray-800 p-2.5 rounded-lg flex justify-between items-center border border-gray-700">
+                        <div class="bg-[#090c13] p-3 rounded-2xl flex justify-between items-center border border-gray-800">
                             <div>
-                                <p class="font-bold text-green-400">₹${req.amount} | UTR: ${req.utr}</p>
+                                <p class="font-bold text-green-400 text-sm">₹${req.amount} | UTR: ${req.utr}</p>
                                 <p class="text-[11px] text-gray-300">${req.userName} (UID: ${req.uid})</p>
                             </div>
-                            <button onclick="approveDeposit('${id}', '${req.uid}', ${req.amount})" class="bg-green-600 hover:bg-green-700 px-3 py-1.5 rounded-lg text-xs font-bold text-white transition">Approve (+बैलेंस)</button>
+                            <button onclick="approveDeposit('${id}', '${req.uid}', ${req.amount})" class="bg-green-600 hover:bg-green-700 px-3.5 py-1.5 rounded-xl text-xs font-bold text-white transition shadow">Approve (+बैलेंस)</button>
                         </div>
                     `;
                 }
@@ -556,13 +593,13 @@
                 if(req.status === 'pending') {
                     count++;
                     box.innerHTML += `
-                        <div class="bg-gray-800 p-2.5 rounded-lg flex justify-between items-center border border-gray-700">
+                        <div class="bg-[#090c13] p-3 rounded-2xl flex justify-between items-center border border-gray-800">
                             <div>
-                                <p class="font-bold text-yellow-400">₹${req.amount} भेजना है</p>
-                                <p class="text-[11px] text-white font-mono bg-gray-900 px-1.5 py-0.5 rounded select-all font-bold">UPI: ${req.upi}</p>
+                                <p class="font-bold text-yellow-400 text-sm">₹${req.amount} भेजना है</p>
+                                <p class="text-[11px] text-white font-mono bg-gray-900 px-2 py-0.5 rounded select-all font-bold">UPI: ${req.upi}</p>
                                 <p class="text-[10px] text-gray-400">${req.userName} (UID: ${req.uid})</p>
                             </div>
-                            <button onclick="approveWithdraw('${id}', '${req.upi}', ${req.amount})" class="bg-yellow-500 hover:bg-yellow-600 text-black px-3 py-1.5 rounded-lg text-xs font-black transition">Paid (भेज दिया)</button>
+                            <button onclick="approveWithdraw('${id}', '${req.upi}', ${req.amount})" class="bg-gradient-to-r from-yellow-500 to-orange-500 hover:opacity-90 text-black px-3.5 py-1.5 rounded-xl text-xs font-black transition shadow">Paid (भेज दिया)</button>
                         </div>
                     `;
                 }
@@ -576,34 +613,36 @@
             }
         }
 
-        // REDEEM CODE MANAGEMENT (ENTER & SEND CODE OR REFUND)
+        // REDEEM REQUESTS RENDER (WITH FIX & BADGE)
         function renderRedeemRequests() {
             const box = document.getElementById('redeemRequestsList');
+            const badge = document.getElementById('rdmBadge');
             if(!box) return;
             box.innerHTML = '';
             let count = 0;
 
-            for(let id in allRedeemData) {
+            const keys = Object.keys(allRedeemData);
+            keys.forEach(id => {
                 const req = allRedeemData[id];
-                if(req.status === 'pending') {
+                if(req && req.status === 'pending') {
                     count++;
                     box.innerHTML += `
-                        <div class="bg-gray-800 p-3 rounded-2xl border border-purple-500/40 space-y-2">
+                        <div class="bg-[#090c13] p-3.5 rounded-2xl border border-purple-500/40 space-y-2 shadow-lg">
                             <div class="flex justify-between items-start">
                                 <div>
                                     <p class="font-black text-white text-sm">${req.userName} <span class="text-yellow-400 font-mono text-xs">(${req.uid})</span></p>
-                                    <p class="text-xs text-purple-400 font-bold">Google Play रिडीम कोड चाहिए: ₹${req.amount}</p>
+                                    <p class="text-xs text-purple-400 font-bold">🎁 Google Play रिडीम कोड चाहिए: ₹${req.amount}</p>
                                 </div>
                                 <span class="bg-yellow-500/20 text-yellow-400 border border-yellow-500/40 text-[9px] px-2 py-0.5 rounded-full font-bold">Pending</span>
                             </div>
 
                             <div class="flex flex-col sm:flex-row gap-2">
-                                <input id="rcode_${id}" type="text" placeholder="यहाँ असली रिडीम कोड डालें (उदा: 5X8A-9B2C-7D4E)" class="flex-1 p-2 rounded-xl bg-gray-950 border border-gray-700 text-xs text-yellow-400 font-mono focus:outline-none focus:border-purple-500">
+                                <input id="rcode_${id}" type="text" placeholder="यहाँ असली रिडीम कोड दर्ज करें (उदा: 5X8A-9B2C-7D4E)" class="flex-1 p-2 rounded-xl bg-[#10141f] border border-gray-700 text-xs text-yellow-400 font-mono focus:outline-none focus:border-purple-500">
                                 <div class="flex gap-1.5">
-                                    <button onclick="sendRedeemCode('${id}', '${req.uid}', ${req.amount})" class="bg-purple-600 hover:bg-purple-700 text-white px-3 py-1.5 rounded-xl font-black text-xs shadow transition">
+                                    <button onclick="sendRedeemCode('${id}', '${req.uid}', ${req.amount})" class="bg-purple-600 hover:bg-purple-700 text-white px-3.5 py-1.5 rounded-xl font-black text-xs shadow transition">
                                         कोड भेजें ➔
                                     </button>
-                                    <button onclick="refundRedeemCode('${id}', '${req.uid}', ${req.amount})" class="bg-red-950 text-red-400 border border-red-800 px-2 py-1.5 rounded-xl text-xs font-bold hover:bg-red-900 transition">
+                                    <button onclick="refundRedeemCode('${id}', '${req.uid}', ${req.amount})" class="bg-red-950 text-red-400 border border-red-800 px-2.5 py-1.5 rounded-xl text-xs font-bold hover:bg-red-900 transition">
                                         रिफंड
                                     </button>
                                 </div>
@@ -611,8 +650,18 @@
                         </div>
                     `;
                 }
+            });
+
+            if(badge) {
+                if(count > 0) {
+                    badge.innerText = `${count} New`;
+                    badge.classList.remove('hidden');
+                } else {
+                    badge.classList.add('hidden');
+                }
             }
-            if(count === 0) box.innerHTML = '<p class="text-gray-500 text-center py-6 text-xs">कोई पेंडिंग रिडीम कोड रिक्वेस्ट नहीं है।</p>';
+
+            if(count === 0) box.innerHTML = '<p class="text-gray-500 text-center py-6 text-xs">कोई रिडीम कोड रिक्वेस्ट नहीं है।</p>';
         }
 
         function sendRedeemCode(id, uid, amount) {
@@ -624,7 +673,7 @@
                 status: 'completed',
                 deliveredAt: Date.now()
             }).then(() => {
-                alert(`✅ खिलाड़ी (UID: ${uid}) को ₹${amount} का रिडीम कोड सफलतापूर्वक भेज दिया गया!`);
+                alert(`✅ खिलाड़ी (UID: ${uid}) को ₹${amount} का रिडीम कोड भेज दिया गया!`);
             });
         }
 
@@ -637,6 +686,60 @@
                         alert(`✅ खिलाड़ी के खाते में ₹${amount} वापस रिफंड कर दिए गए!`);
                     });
                 });
+            }
+        }
+
+        // ==========================================
+        // PROMO CODE SYSTEM (YOUTUBE GIVEAWAY)
+        // ==========================================
+        function createPromoCode() {
+            const code = document.getElementById('newPromoCode').value.trim().toUpperCase();
+            const amount = Number(document.getElementById('newPromoAmount').value);
+
+            if(!code || !amount || amount <= 0) return alert('कोड का नाम और सही अमाउंट डालें!');
+
+            db.ref('promo_codes/' + code).set({
+                code: code,
+                amount: amount,
+                active: true,
+                createdAt: Date.now()
+            }).then(() => {
+                alert(`🎉 प्रोमो कोड [${code}] सफलतापूर्वक बन गया! YouTube पर शेयर करें।`);
+                document.getElementById('newPromoCode').value = '';
+                document.getElementById('newPromoAmount').value = '';
+            });
+        }
+
+        function renderPromoCodes() {
+            const container = document.getElementById('activePromoList');
+            if(!container) return;
+            container.innerHTML = '';
+            const keys = Object.keys(allPromoCodesData);
+
+            if(keys.length === 0) {
+                container.innerHTML = '<p class="text-gray-500 text-xs">कोई एक्टिव प्रोमो कोड नहीं है।</p>';
+                return;
+            }
+
+            keys.forEach(k => {
+                const p = allPromoCodesData[k];
+                container.innerHTML += `
+                    <div class="bg-[#090c13] p-2.5 rounded-xl border border-gray-800 flex justify-between items-center">
+                        <div>
+                            <span class="font-mono text-yellow-400 font-bold text-xs select-all">${p.code}</span>
+                            <span class="text-green-400 font-bold ml-2">+₹${p.amount} रिवॉर्ड</span>
+                        </div>
+                        <button onclick="deletePromoCode('${p.code}')" class="text-red-400 text-[10px] bg-red-950/40 px-2 py-0.5 rounded border border-red-800/40 hover:bg-red-900">
+                            डिलीट
+                        </button>
+                    </div>
+                `;
+            });
+        }
+
+        function deletePromoCode(code) {
+            if(confirm(`क्या आप प्रोमो कोड [${code}] को हटाना चाहते हैं?`)) {
+                db.ref('promo_codes/' + code).remove();
             }
         }
 
@@ -689,7 +792,7 @@
                 }
 
                 container.innerHTML += `
-                    <div class="bg-gray-900 border border-gray-800 rounded-2xl p-4 shadow-xl space-y-3">
+                    <div class="bg-[#10141f] border border-gray-800 rounded-3xl p-4 shadow-xl space-y-3">
                         <div class="flex justify-between items-start border-b border-gray-800 pb-2">
                             <div>
                                 <div class="flex items-center gap-2">
@@ -706,7 +809,7 @@
                             </div>
                         </div>
 
-                        <div class="grid grid-cols-2 gap-2 text-[11px] bg-gray-950 p-2.5 rounded-xl border border-gray-800">
+                        <div class="grid grid-cols-2 gap-2 text-[11px] bg-[#090c13] p-2.5 rounded-2xl border border-gray-800">
                             <div>
                                 <span class="text-gray-400">📱 फोन नंबर:</span>
                                 <p class="font-bold text-white">${u.phone || 'N/A'}</p>
@@ -717,8 +820,7 @@
                             </div>
                         </div>
 
-                        <!-- Full Financial & Match Ledger (With Redeem Code stats) -->
-                        <div class="grid grid-cols-4 gap-1 text-center text-[10px] bg-gray-950 p-2 rounded-xl border border-gray-800">
+                        <div class="grid grid-cols-4 gap-1 text-center text-[10px] bg-[#090c13] p-2 rounded-2xl border border-gray-800">
                             <div>
                                 <p class="text-gray-400">डिपॉजिट्स</p>
                                 <p class="font-black text-blue-400 font-mono text-xs">₹${totalDeposited}</p>
@@ -738,10 +840,10 @@
                         </div>
 
                         <div class="flex gap-2 pt-1">
-                            <button onclick="quickReward('${u.uid}')" class="flex-1 bg-yellow-500/20 hover:bg-yellow-500/30 text-yellow-400 border border-yellow-500/40 py-1.5 rounded-lg text-xs font-bold transition">
+                            <button onclick="quickReward('${u.uid}')" class="flex-1 bg-yellow-500/20 hover:bg-yellow-500/30 text-yellow-400 border border-yellow-500/40 py-1.5 rounded-xl text-xs font-bold transition">
                                 🎁 +कॉइन भेजें
                             </button>
-                            <button onclick="toggleBlockUser('${u.uid}', ${isBlocked})" class="flex-1 ${isBlocked ? 'bg-green-600 hover:bg-green-700' : 'bg-red-600 hover:bg-red-700'} text-white py-1.5 rounded-lg text-xs font-bold transition">
+                            <button onclick="toggleBlockUser('${u.uid}', ${isBlocked})" class="flex-1 ${isBlocked ? 'bg-green-600 hover:bg-green-700' : 'bg-red-600 hover:bg-red-700'} text-white py-1.5 rounded-xl text-xs font-bold transition">
                                 ${isBlocked ? '✅ Unblock करें' : '🚫 Block करें'}
                             </button>
                         </div>
